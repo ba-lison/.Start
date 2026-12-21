@@ -14,24 +14,53 @@
 </p>
 
 <p align="center">
-  <a href="#começar-a-usar">Começar a usar</a> &nbsp; / &nbsp;
+  <a href="#comece-agora">Começar a usar</a> &nbsp; / &nbsp;
   <a href="#demonstração-e-recursos">Ver recursos</a> &nbsp; / &nbsp;
   <a href="#documentação-e-ajuda">Documentação</a>
 </p>
 
 ---
 
-## Sobre o projeto
+## O problema
 
-Quem não programa consegue pedir software a um agente de IA, mas tem dificuldade para saber se o que voltou funciona. O agente que escreveu o código é o mesmo que diz que está pronto, e a conversa seguinte começa sem lembrar o que foi combinado.
+Você sabe o que o programa precisa fazer. Pede a um agente de IA, ele escreve o código e começam as dúvidas:
 
-O .Start é uma skill para pessoas sem experiência em programação. Você descreve o que precisa e decide o que entra no produto. O agente cuida das escolhas técnicas, comprova o resultado e guarda o combinado em <code>.memory/</code>, dentro do repositório. Por padrão, o dia a dia não exige ler código nem usar o terminal.
+- A conversa nova não lembra o que foi combinado, e você explica tudo de novo.
+- Ele tenta consertar, erra, tenta outra vez, e ninguém diz quando parar.
+- Quem escreveu o código é o mesmo que diz que está certo.
+- Você não sabe revisar código, então aceita sem conferir.
+- A mudança entra no programa antes de outra pessoa ou agente olhar.
 
-Na versão 5:
+## O que o .Start resolve
 
-- **Quem executa não revisa.** Outro agente, em uma sessão limpa, confere a mudança, os critérios e as provas. Se for o mesmo modelo, o resumo avisa que a revisão é mais fraca. Sem revisor independente, a entrega para.
-- **Seu perfil é combinado no começo.** O padrão é <code>nao_desenvolvedor</code>: você decide pelo resultado. Em <code>desenvolvedor</code>, recebe também a diferença de código e os testes. A revisão independente vale nos dois.
-- **Explicação antes de juntar.** Por padrão, para levar uma branch ou um PR à versão principal, o agente conta o que foi feito, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. O merge automático de PR vem desligado; se você o autorizar antes, com escopo definido (<code>GP-13</code>), o agente junta o PR sem novo pedido e envia o resumo logo depois.
+O .Start é uma skill (um conjunto de instruções que o agente segue) para quem não programa e quer construir o próprio software.
+
+Você decide o que o produto faz. O agente cuida das escolhas técnicas, mostra como comprovou o resultado e, por padrão, não exige que você leia código nem use o terminal no dia a dia. Quando voltar ao projeto, ele retoma do que ficou registrado. Quando não consegue resolver, para e pergunta.
+
+## Como resolve
+
+- **Memória do projeto.** O combinado fica na pasta <code>.memory/</code>, dentro do seu projeto. Antes de continuar, o agente lê essa memória e confere o estado real dos arquivos.
+- **Dois trilhos.** Trabalho pequeno e de baixo risco vai pelo <code>LITE</code>. Produto com várias partes vai pelo <code>FULL</code>, dividido em etapas.
+- **Quem executa não revisa.** Outro agente, numa conversa limpa, recebe só a mudança, os critérios e as provas. Se for o mesmo modelo de IA, o resumo avisa que a revisão é mais fraca. Sem revisor independente, a entrega para.
+- **Explicação antes de juntar.** Juntar é levar a mudança para a versão principal do programa. Por padrão, o agente conta o que fez, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. No trabalho pequeno salvo direto na versão principal, o resumo chega depois.
+- **Juntar sem novo pedido, só se você quiser.** Essa opção vem desligada. Se você a autorizar antes, dizendo para quais entregas vale (opção <code>GP-13</code>), o agente junta o PR e envia o resumo logo depois.
+- **Limite de rodadas.** São no máximo três tentativas com verificação por objetivo. Se o mesmo erro voltar sem uma ideia nova, ele para antes.
+- **Teste antes do código, onde dá para testar.** Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, o agente escreve o teste primeiro e o vê falhar antes de fazer a solução. O nome disso é TDD.
+- **Um PR por Sprint no FULL.** Com GitHub, cada Sprint (um bloco curto de trabalho) vira um pedido de integração, o PR. No <code>LITE</code>, a mudança revisada vai direto para a versão principal quando o projeto permite.
+- **Você escolhe como participar.** O padrão é decidir pelo resultado. Se quiser revisar o código, o agente entrega também a diferença e os testes. A revisão independente vale nos dois casos.
+
+## Comece agora
+
+1. **Instale a skill.** No terminal, com o Node.js instalado:
+
+       npx skills add ba-lison/.Start
+
+2. **Abra a pasta do projeto no seu agente** e digite <code>/start</code> (no Codex, <code>$start</code>). Pode ser uma pasta vazia.
+3. **Conte o que você quer com um exemplo do resultado.** Assim:
+
+   > Quero um programa que some as medidas que eu digitar. Com 1.200 mm e 800 mm, tem que mostrar 2,00 m.
+
+Antes de criar ou alterar qualquer arquivo, o agente lê o que existe, recomenda um trilho e espera a sua confirmação.
 
 ## Demonstração e recursos
 
@@ -40,9 +69,7 @@ Na versão 5:
 | Trilha | Indicada para | Memória do projeto |
 | --- | --- | --- |
 | **LITE** | Trabalho pequeno e de baixo risco: texto, script curto, protótipo. | Três arquivos: <code>00_INDEX.md</code>, <code>DECISIONS.md</code> e <code>HANDOFF.md</code>. |
-| **FULL** | Produtos com vários módulos, entregas que dependem umas das outras ou operação de maior risco. | Estrutura modular para contexto, guardrails, PRD, SDD, builds, sprints, tarefas e releases. |
-
-No LITE, escopo e regras são confirmados em um bloco curto, a implementação pode seguir na mesma conversa e a mudança revisada vira um commit direto na versão principal, se o repositório permitir. No FULL, o trabalho avança por unidades (onboarding, PRD, plano, tarefas e release) e, com GitHub, cada Sprint curta vira um pedido de integração (PR). Sem GitHub, a branch local só entra na principal depois do seu sim.
+| **FULL** | Produtos com vários módulos, entregas que dependem umas das outras ou operação de maior risco. | Requisitos (PRD), desenho técnico (SDD), plano, tarefas e provas, criados conforme a necessidade. |
 
 ### Como uma entrega termina
 
@@ -63,7 +90,7 @@ No LITE, escopo e regras são confirmados em um bloco curto, a implementação p
    | **Médio** | Prestando atenção. | Fica anotado para depois. |
    | **Menor** | Só comparando lado a lado. | Fica anotado para depois. |
 
-   Um achado médio ou menor também bloqueia quando descumpre o que foi combinado ou cria risco. São no máximo três rodadas por objetivo; depois disso o agente para e pergunta.
+   Um achado médio ou menor também bloqueia quando descumpre o que foi combinado ou cria risco.
 
 4. **Você recebe a explicação.** Exemplo ilustrativo, tirado da [simulação em papel](https://github.com/ba-lison/.Start/blob/main/docs/pesquisas/05-revisao-v5/SIMULACAO-START-V5.md):
 
@@ -94,19 +121,15 @@ Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente s
 
 ## Começar a usar
 
-### Instalar e iniciar
+### Outras formas de instalar
 
-A forma rápida indicada no repositório usa a CLI <code>skills</code>:
+Os três passos rápidos estão em [Comece agora](#comece-agora). Também dá para copiar a pasta <code>skills/start</code> para o diretório de skills do agente. O [guia de uso](https://github.com/ba-lison/.Start/blob/main/docs/COMO-USAR.md) mostra os caminhos para Claude Code, Codex, Cursor, Antigravity/Gemini e OpenCode, incluindo o compartilhamento por <code>.agents/skills</code>.
 
-    npx skills add ba-lison/.Start
+### Projetos que já existem
 
-Também é possível instalar manualmente copiando a pasta <code>skills/start</code> para o diretório de skills do agente. O [guia de uso](https://github.com/ba-lison/.Start/blob/main/docs/COMO-USAR.md) mostra os caminhos para Claude Code, Codex, Cursor, Antigravity/Gemini e OpenCode, incluindo a opção de compartilhamento agnóstico por <code>.agents/skills</code>.
+Em linguagem natural, também é possível pedir para iniciar ou continuar um projeto com a skill. Ao adotar um código existente, o agente inspeciona o código, as instruções e o estado do Git. Ao continuar, confere o repositório e o último registro de passagem. Vindo da v4, mostra lado a lado as regras que mudam e só migra com a sua aprovação.
 
-Abra a pasta do projeto de software no agente e acione <code>/start</code>; no Codex, use <code>$start</code>. Em linguagem natural, também é possível pedir para iniciar ou continuar um projeto com a skill. O primeiro passo é um diagnóstico somente de leitura. O agente resume o que encontrou, recomenda LITE ou FULL, pergunta se você quer revisar o código e pede confirmação antes de criar ou alterar arquivos. Ao adotar um repositório, a inspeção inclui código, instruções existentes e estado do Git. Ao continuar, confere o repositório e o último handoff.
-
-Vindo da v4: o agente mostra lado a lado as regras que mudam e só migra com a sua aprovação.
-
-Após a confirmação, os arquivos de memória ficam no próprio projeto. Eles registram o contexto e as decisões daquele produto; a instalação da skill fornece o método. O .Start orienta o agente e não cria isolamento de arquivos ou uma barreira técnica contra alterações: permissões e proteções continuam dependendo do ambiente usado.
+O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnica contra alterações: permissões e proteções continuam dependendo do ambiente usado.
 
 ## Documentação e ajuda
 
