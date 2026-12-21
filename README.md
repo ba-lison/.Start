@@ -157,10 +157,6 @@ Os materiais de pesquisa mantêm as fontes consultadas para fundamentar as regra
 
 **A v5 foi usada em um projeto real?** Não há uso registrado. Antes da publicação, ela passou por [revisão por leitura e simulação em papel](https://github.com/ba-lison/.Start/tree/main/docs/pesquisas/05-revisao-v5). A revisão por agente tem limites, e o resultado ainda precisa ser experimentado.
 
-### Créditos e materiais de terceiros
-
-Os materiais de pesquisa mantêm a atribuição a seus autores e fontes originais. A escala de gravidade por percepção foi inspirada em [viktorkav/templo-do-veu](https://github.com/viktorkav/templo-do-veu) (MIT).
-
 ## Autoria e licença
 
 Desenvolvido por [Alison Cruz](https://github.com/ba-lison) · **BALISON**.
