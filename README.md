@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
-  <img src="assets/readme/capa-claro.png" alt=".Start" width="100%">
+  <img src="assets/readme/capa-claro.png" alt=".Start: framework para o seu time de agentes de IA. Desenho à mão de uma pessoa trabalhando na prancheta e outra, separada, conferindo uma tela." width="100%">
 </picture>
 
 <h1 align="center">.Start</h1>
