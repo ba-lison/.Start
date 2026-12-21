@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
-  <img src="assets/readme/capa-claro.png" alt=".Start · Construa software com agentes de IA, sem precisar programar" width="100%">
+  <img src="assets/readme/capa-claro.png" alt=".Start" width="100%">
 </picture>
 
 <h1 align="center">.Start</h1>
@@ -77,8 +77,18 @@ No LITE, escopo e regras são confirmados em um bloco curto, a implementação p
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
-  <img alt="Diagrama: diagnóstico inicial, trilhos LITE e FULL, revisão independente e limite de três rodadas" src="assets/readme/fluxo-claro.png" width="100%">
+  <img alt="Diagrama de cinco passos em sequência: diagnóstico só de leitura, escolha do trilho LITE ou FULL, prova, revisão por outro agente e explicação em linguagem simples. As condições de LITE, FULL e rodadas estão na lista abaixo." src="assets/readme/fluxo-claro.png" width="100%">
 </picture>
+
+1. **Diagnóstico:** só leitura, antes de mudar algo.
+2. **Trilho:** LITE ou FULL, conforme o risco.
+3. **Prova:** teste, conferência ou tela.
+4. **Revisão:** outro agente, em sessão limpa.
+5. **Explicação:** em linguagem simples.
+
+- **LITE:** commit direto na versão principal, quando permitido.
+- **FULL:** um PR por Sprint curta com GitHub; sem GitHub, merge local com o seu sim.
+- **Rodadas:** no máximo três por objetivo; depois o agente para e pergunta.
 
 Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
 
