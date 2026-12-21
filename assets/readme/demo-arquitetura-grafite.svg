@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-label="Arquitetura operacional do .Start v4: entrada somente-leitura, trilhos LITE e FULL, e circuit breaker de 3 rodadas">
-  <title>Fluxo Operacional .Start v4.0</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-label="Arquitetura operacional do .Start v5: entrada somente-leitura, trilhos LITE e FULL, e circuit breaker de 3 rodadas">
+  <title>Fluxo Operacional .Start v5.0</title>
   <rect width="1200" height="350" fill="#202725"/>
   <rect x="0.75" y="0.75" width="1198.5" height="348.5" fill="none" stroke="#F3F0E8" stroke-opacity="0.22" stroke-width="1.5"/>
 
@@ -40,7 +40,7 @@
   <rect x="372" y="72" width="6" height="82" fill="#4C6972"/>
   <rect x="394" y="88" width="96" height="22" fill="#4C6972"/>
   <text x="442" y="103" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#F3F0E8" letter-spacing="1">TRILHO LITE</text>
-  <text x="506" y="104" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="500" fill="#F3F0E8">Escopo + Guardrails em 1 bloco  →  Implementação e teste no mesmo chat  →  1 Commit</text>
+  <text x="506" y="104" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="500" fill="#F3F0E8">Escopo e regras  →  Implementação e prova  →  Revisão independente  →  1 Commit</text>
   <text x="394" y="134" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#C9CCC5">.memory/ enxuta: 00_INDEX.md · DECISIONS.md · HANDOFF.md  (scripts, automações, plugins curtos, POCs)</text>
 
   <!-- Faixa Inferior: Trilho FULL (Papel #F3F0E8 sobre Musgo #5C6554 = contraste 5.4:1) -->
@@ -49,7 +49,7 @@
   <rect x="394" y="188" width="96" height="22" fill="#5C6554"/>
   <text x="442" y="203" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#F3F0E8" letter-spacing="1">TRILHO FULL</text>
   <text x="506" y="204" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="500" fill="#F3F0E8">01 Onboarding  →  02 PRD  →  03 SDD &amp; Plano  →  04 Sprints / Tasks  →  05 Release</text>
-  <text x="394" y="236" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#C9CCC5">1 unidade por chat · Subagentes profundidade 1 (≤ 500 chars) · Rastreabilidade ponta a ponta</text>
+  <text x="394" y="236" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#C9CCC5">1 unidade por chat · Quem executa não revisa · PR por Sprint com GitHub · Rastreabilidade</text>
 
   <!-- Barra Inferior: Circuit Breaker (Papel #F3F0E8 sobre Terracota #A45543 = contraste 4.7:1) -->
   <rect x="72" y="298" width="148" height="24" fill="#A45543"/>

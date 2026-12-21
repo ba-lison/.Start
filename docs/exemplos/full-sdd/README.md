@@ -1,5 +1,7 @@
 # Exemplo mínimo — CLI de saudação
 
+> Este exemplo não foi atualizado para a v5: entrou no repositório com a v4 e ainda mostra o formato 3.0.0. As regras atuais estão na [skill](../../../skills/start/SKILL.md).
+
 Exemplo documental de um projeto `SIMPLE` no processo .start 3.0.0. Não contém implementação; mostra como a memória se conecta, da primeira conversa à Release. Os hashes de commit são ilustrativos.
 
 Fluxo demonstrado (uma unidade por chat):

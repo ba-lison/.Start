@@ -1,17 +1,19 @@
-# Como usar o `.Start` (v4.0.0)
+# Como usar o `.Start` (v5.0.0)
 
-> Versão atual: `4.0.0` (Skill agnóstica em `skills/start/`). Para consultar o formato antigo em pasta (`.start/` v3.0.0), acesse a tag Git `v3.0.0`.
+> Versão atual: `5.0.0` (skill agnóstica em `skills/start/`). As versões anteriores estão nas tags Git `v4.0.0` (skill) e `v3.0.0` (pasta `.start/`).
 
-## O que mudou na v4.0
+## O que mudou na v5.0 para quem usa
 
-Na versão 3, era preciso copiar 39 arquivos (`.start/`) para dentro de cada repositório de código e responder 7 perguntas em mensagens separadas mesmo em scripts pequenos.
+A v5 é feita para quem não tem experiência em programação. Você diz o resultado que espera; o agente cuida das escolhas técnicas.
 
-Na **v4.0**, o `.Start` virou uma **Skill agnóstica modular (`skills/start/`)**:
-- O motor mora nas skills do seu agente — no seu projeto entra **apenas a pasta `.memory/`** com os dados reais do produto.
-- Os módulos de referência e templates são lidos **sob demanda** (sem despejar dezenas de arquivos no contexto inicial).
-- Você escolhe entre dois trilhos logo na largada:
-  - **`LITE` (Rápido / Ponytail):** apenas 3 arquivos em `.memory/` (`00_INDEX.md`, `DECISIONS.md` e `HANDOFF.md`), aprovação em 1 tela e código liberado na mesma sessão. Ideal para scripts, automações, plugins curtos, POCs e features pequenas.
-  - **`FULL` (SDD Completo):** ciclo completo para produtos médios/grandes (`ONBOARDING` → `PRD` → `SDD + DELIVERY + Sprints/Tasks` → execução com subagentes → `Release`), com guardrails aprovados em 1 bloco único e 1 commit limpo por entrega.
+- **Perfil.** No primeiro contato, o agente pergunta se você quer revisar o código. O padrão é não desenvolvedor: ninguém pede que você leia código. No perfil desenvolvedor, você recebe também a diferença e os testes.
+- **Quem executa não revisa.** Outro agente, em sessão limpa, confere cada entrega. Se a ferramenta não abrir outra sessão, o agente entrega um texto para você colar em uma conversa nova. Sem revisor independente, a entrega para.
+- **Explicação antes de juntar.** O que foi feito, como foi conferido, o que o revisor achou e o que fazer se der problema. No commit direto, o resumo chega depois, com o resultado. O merge automático de PR vem desligado.
+- **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD). Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
+- **Entrega por trilho.** No `LITE`, commit direto na versão principal quando permitido. No `FULL` com GitHub, um pedido de integração (PR) por Sprint curta; sem GitHub, merge local com o seu sim.
+- **Gravidade dos achados.** Grave (percebe em um segundo de uso) bloqueia. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado ou criem risco. São no máximo três rodadas por objetivo.
+
+Vindo da v4: ao abrir o projeto, o agente entra no modo `MIGRAR`, mostra as regras lado a lado e só grava depois da sua aprovação.
 
 ---
 
@@ -53,10 +55,10 @@ O agente faz um diagnóstico **100% somente-leitura** antes de tocar em qualquer
 
 | Cenário encontrado | Modo | O que o agente faz |
 | :--- | :--- | :--- |
-| Pasta limpa | **`NOVO`** | Recomenda `LITE` ou `FULL`, confirma guardrails em 1 tela e cria `.memory/` + `AGENTS.md` |
+| Pasta limpa | **`NOVO`** | Recomenda `LITE` ou `FULL`, pergunta se você quer revisar o código, confirma as regras em 1 bloco e cria `.memory/` + `AGENTS.md` |
 | Código existente sem `.memory/` | **`ADOTAR`** | Diagnostica stack, comandos reais, Git e riscos sem mexer no código existente |
-| `.memory/` já ativa | **`CONTINUAR`** | Confere `git status`/`HEAD` contra o último handoff e anuncia a próxima entrega |
-| Projeto antigo (`.start/` v3 ou `docs/` v2) | **`MIGRAR`** | Migra com `git mv` e política *Zero Delete* (arquivos antigos preservados em `_backup_original/`) |
+| `.memory/` já ativa | **`CONTINUAR`** | Confere `git status`/`HEAD` contra o último handoff, retoma revisão ou PR pendente e anuncia a próxima entrega |
+| Projeto antigo (v4, `.start/` v3 ou `docs/` v2) | **`MIGRAR`** | Mostra as diferenças, pede aprovação e migra sem apagar arquivos (cópias do formato antigo ficam preservadas) |
 
 ---
 
