@@ -50,7 +50,7 @@ Em `CONTINUAR`, siga a retomada. Nos demais modos, inclua o perfil no primeiro c
 ENCONTREI: [resumo factual de 1–2 linhas + estado do Git]
 MODO: [NOVO | ADOTAR | MIGRAR] · TRILHO RECOMENDADO: [LITE | FULL] ([motivo em 1 frase])
 PRÓXIMO PASSO: [o que será criado/diagnosticado agora]
-Você quer revisar o código ou prefere que outro agente revise e eu explique o resultado?
+Outro agente vai revisar cada entrega. Você também quer revisar o código ou prefere receber só a explicação do resultado?
 Confirma o plano?
 ```
 Grave a preferência em `GP-12` no bloco aprovado. Na falta de preferência, proponha `nao_desenvolvedor`. Se o usuário já respondeu, apenas confirme o valor no bloco.

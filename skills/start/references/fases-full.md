@@ -53,7 +53,7 @@ ONBOARDING → PRD-001 → PLANO-BUILD001 → BUILD001_S01_T01 … → BUILD001_
    - O agente decide a solução técnica dentro do escopo (GF-06). Registre decisões duradouras em ADR. Só consulte o usuário nos [casos de decisão humana](guardrails-e-decisoes.md).
 2. **DELIVERY (`.memory/DELIVERY.md` via `templates/full/DELIVERY.md`):**
    - Registre comandos reais de setup, lint, typecheck, teste, build e empacotamento (marque com `hipótese:` o que ainda não pôde ser executado);
-   - Defina base, branch, políticas de PR, verificações, pacote e recuperação conforme o perfil. Planeje um PR por entrega curta e demonstrável. Separe decisões independentes antes de codar.
+   - Defina base, branch, políticas de PR, verificações, pacote e recuperação conforme o perfil. Com `GP-11 = pr`, planeje um PR por entrega curta e demonstrável (recomendado por Sprint). Separe decisões independentes antes de codar.
 3. **Decomposição Executável (`Build → Sprints → Tasks`):**
    - Crie `.memory/BUILDS/BUILDxxx.md` (`templates/full/BUILD.md`).
    - Crie ao menos 1 Sprint verificável em `.memory/SPRINTS/BUILDxxx_Syy.md` (`templates/full/SPRINT.md`), encerrada por `BUILDxxx_Syy_CLOSE`.
@@ -74,7 +74,7 @@ ONBOARDING → PRD-001 → PLANO-BUILD001 → BUILD001_S01_T01 … → BUILD001_
 
 ### B. Modo Sprint por Chat (`GP-01 = Sprint` → `BUILDxxx_Syy`)
 1. O chat atual atua como **Orquestrador da Sprint**. Cada Task (`T01`, `T02`...) é delegada em sequência (ou paralelo só se arquivos permitidos forem 100% disjuntos!) a subagentes com `references/contrato-subagente.md`.
-2. O orquestrador confirma as provas e registra um commit por tarefa como em A. Reserve um revisor que não participou da execução. Não inicie trabalho dependente de integração pendente.
+2. O orquestrador confirma as provas e registra um commit por tarefa como em A, na branch da Sprint (nunca na principal antes da revisão do conjunto). Reserve um revisor que não participou da execução. Não inicie trabalho dependente de integração pendente.
 3. Ao final das Tasks, executa o **Fechamento da Sprint** no mesmo chat.
 
 ### C. Fechamento da Sprint (`BUILDxxx_Syy_CLOSE`)

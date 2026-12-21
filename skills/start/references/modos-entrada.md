@@ -96,7 +96,7 @@
 
 1. **Auditoria Somente-Leitura:**
    - Confira versão, regras aprovadas, bloco de `AGENTS.md`, memória, branch, autorizações e trabalho em andamento. Em v2/v3, identifique também `docs/` ou `.start/`.
-   - **v4 → v5:** mostre lado a lado regras atuais e propostas. Inclua GF-04 (TDD por comportamento), GF-06 (autonomia técnica), GP-04 (1 a 3), GF-13/14 (integração e revisor independente), GP-11/12/13 (fluxo, perfil e automático desligado) e mudanças em GP-07, modelos e bloco de instruções. Aponte qualquer incompatibilidade local.
+   - **v4 → v5:** mostre lado a lado regras atuais e propostas. Inclua GF-04 (TDD por comportamento), GF-06 (autonomia técnica), GP-04 (1 a 3), GF-13/14 (integração e revisor independente), GP-11/12/13 (fluxo, perfil e automático desligado) e mudanças em GP-03 (teto de 500), GP-07, modelos e bloco de instruções. Aponte qualquer incompatibilidade local.
    - Liste arquivos e alterações exatas. Proponha manter o trilho e a política de branch compatível. Peça aprovação explícita da migração e das diferenças. Sem o sim, não grave nada.
 2. **Execução Pós-"Aprovo" (`GF-02` — Zero Perda de Dados):**
    - Após aprovação, preserve cópia íntegra antes de substituir conteúdo (GF-02). Em v4 ou memória incompleta, complete só o que falta e atualize parâmetros aprovados no índice LITE ou em `PROJECT_GUARDRAILS.md` no FULL. Preserve IDs, pastas, decisões, históricos, alterações locais, contadores e handoffs. Registre a migração em `DECISIONS.md`. Não herde autorização automática de merge nem zere tentativas esgotadas.

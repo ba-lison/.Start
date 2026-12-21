@@ -27,7 +27,7 @@ A) [opção recomendada] — [consequência prática]
 B) [alternativa] — [consequência prática]
 Recomendo: A, porque [motivo em 1 linha].
 ```
-- Assim que o usuário responder (ou der uma instrução direta que configure `D-01`..`D-12`), **anexe imediatamente** em `.memory/DECISIONS.md` (`DEC-001`, `DEC-002`...) usando `templates/core/DECISIONS.md` e confirme em 1 linha (`Registrado como DEC-xxx.`).
+- Durante o diagnóstico somente-leitura, guarde as respostas na conversa e inclua-as no bloco de confirmação. Depois da confirmação do Passo 2 (ou da autorização da migração), a cada resposta ou instrução direta que configure `D-01`..`D-12`, **anexe** em `.memory/DECISIONS.md` (`DEC-001`, `DEC-002`...) usando `templates/core/DECISIONS.md` e confirme em 1 linha (`Registrado como DEC-xxx.`).
 - Decisão que substitui outra cria nova entrada `DEC-yyy` (`substitui: DEC-xxx`) e muda apenas o status da antiga para `SUPERSEDED` (**nunca apague entradas passadas**).
 - No trilho `FULL`, decisões arquiteturais duradouras também ganham ADR curto em `.memory/adrs/ADR-NNNN.md` (`templates/full/ADR.md`).
 
@@ -45,7 +45,7 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente de uma vez os valores propostos e as 
 | `GP-04` | Máx. rodadas por objetivo | `3` | Inteiro `1..3` |
 | `GP-05` | Commit local ao fechar unidade | `automatico_ao_concluir` | `automatico_ao_concluir` \| `pedir_antes` |
 | `GP-06` | Ações remotas (`push`/PR/deploy) | `pedir_sempre` | `pedir_sempre` \| `push_autorizado_em: <branch>` |
-| `GP-07` | Branch de trabalho | `principal` quando direto, `branch_por_sprint` no FULL com PR | `principal` \| `branch_por_task` \| `worktree_por_task` \| `branch_por_sprint` |
+| `GP-07` | Branch de trabalho | `principal` no LITE, `branch_por_sprint` no FULL | `principal` \| `branch_por_task` \| `worktree_por_task` \| `branch_por_sprint` |
 | `GP-08` | Áreas protegidas extras | `nenhuma além de segredos` | Lista de pastas/arquivos intocáveis sem permissão |
 | `GP-09` | Idioma dos registros | `pt-BR` | `pt-BR` \| `en` \| outro |
 | `GP-10` | Gatilho de pausa de chat (`PAUSED`) | `compactacao_ou_40_msgs` | Compactação de contexto ou limite de msgs |
@@ -53,7 +53,7 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente de uma vez os valores propostos e as 
 | `GP-12` | Perfil do usuário | `nao_desenvolvedor` | `nao_desenvolvedor` \| `desenvolvedor` |
 | `GP-13` | Merge automático de PR | `desligado` | `desligado` \| `ligado` com autorização específica |
 
-- Se a principal exigir PR, use `pr` com branch separada mesmo no LITE. Para `branch_por_task` ou `worktree_por_task`, faça uma entrega revisável por tarefa. Use `branch_por_sprint` só no FULL. Resolva combinações incompatíveis com D-11 antes de escrever. Em `direta` com branch separada, faça merge local com sim explícito. GP-13 só vale para PR.
+- Se a principal exigir PR, use `pr` com branch separada mesmo no LITE. Para `branch_por_task` ou `worktree_por_task`, faça uma entrega revisável por tarefa. Use `branch_por_sprint` só no FULL. No FULL, a principal só recebe a versão revisada: com entrega por Sprint, as tarefas ficam na branch da Sprint até a revisão do conjunto; com `principal`, só a entrega por tarefa é permitida, com revisão antes de cada commit. Resolva combinações incompatíveis com D-11 antes de escrever. Em `direta` com branch separada, faça merge local com sim explícito. GP-13 só vale para PR.
 - `GP-06` só antecipa envio se houver permissão expressa para aquela branch. Para `GP-13`, registre em `DECISIONS.md` o pedido, repositório, destino, entregas cobertas e validade. Sem escopo claro, se revogado, vencido ou proibido localmente, mantenha desligado. [Limites e confirmação](revisao-e-integracao.md).
 - `GP-12` controla a participação da pessoa. O perfil operacional controla o risco. Ambos exigem revisão independente nas entregas. `GP-02 = 0` requer sessão independente autorizada fora da delegação, com o roteiro de revisão em outro chat.
 
