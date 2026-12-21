@@ -1,4 +1,4 @@
-# SDD-[NNN] — Arquitetura Técnica ([TÍTULO])
+# SDD-[NNN] — Desenho técnico (Software Design Document) — [TÍTULO]
 
 > propósito: traduzir o `PRD-[NNN]` em componentes, contratos, dados e estratégia de verificação
 > ler quando: planejamento e execução das Tasks da Build
@@ -18,4 +18,4 @@
 - **Riscos técnicos e mitigação:** [curto e prático]
 
 ## 4. Estratégia de Testes e Verificação
-- **Unitário / Integração / E2E:** [o que será testado de verdade e onde]
+- `[RF ou RNF / CA]` → [componente ou contrato] → [teste antes do código ou prova direta, motivo e onde verificar]

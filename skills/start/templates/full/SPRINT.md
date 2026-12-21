@@ -13,4 +13,5 @@
 3. `BUILD[NNN]_S[YY]_CLOSE` — verificação integrada da Sprint
 
 ## Verificação Integrada no Fechamento
-- `[comando(s) que provam a Sprint inteira funcionando junta]`
+- [comandos e provas da Sprint inteira]
+- [branch, parecer independente e integração confirmada antes de liberar a próxima Sprint]

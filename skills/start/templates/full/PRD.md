@@ -9,7 +9,13 @@
 ## 1. Problema, Público e Sucesso
 - **Problema:** [1–2 linhas]
 - **Usuários:** [quem usa]
-- **Métrica / Prova de Sucesso:** [resultado verificável]
+- **Resultado observável:** [o que a pessoa consegue fazer]
+
+## Prioridades em ordem
+1. [o que preservar primeiro, por exemplo qualidade visual]
+2. [próxima prioridade, por exemplo desempenho]
+
+Em conflito, prefira o item mais alto. Se cumprir um critério obrigatório impedir outro, peça decisão de escopo.
 
 ## 2. Requisitos Funcionais (`RF`)
 - **RF-001:** [descrição clara e testável]
@@ -19,8 +25,8 @@
 - **RNF-001:** [performance / segurança / compatibilidade real]
 
 ## 4. Critérios Objetivos de Aceite
-- [ ] [cenário 1: dado X, quando Y, então Z]
-- [ ] [cenário 2: caso de erro/borda tratado]
+- [ ] `RF-001 / CA-01` [dado X, quando Y, então Z]
+- [ ] `RF-001 / CA-02` [erro ou limite e o que deve continuar funcionando]
 
 ## 5. Fora de Escopo (Explícito)
 - [o que NÃO será feito nesta entrega]

@@ -13,14 +13,16 @@
 - **Arquivos criados/editados:** [lista de caminhos]
 
 ## Verificação Comprovada
-- `[comando]` → `[resultado real]`
+- `[requisito e critério]` → [teste que falhou pelo motivo previsto e depois passou | prova direta e motivo] → [comando, resultado e limites]
+- **Revisão da entrega:** [versão/base, revisor independente, força da revisão, rodada, gravidade, onde olhar, impacto e bloqueios | prevista no fechamento]
+- **Integração:** [estado real, destino, PR se disponível e próximo passo]
 
 ## Decisões e Pendências do Chat
 - **Decisões registradas:** `[nenhuma | DEC-xxx]`
 - **Pendências fora de escopo anotadas:** `[nenhuma | PEND-xxx]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Contador de Rodadas)
-- `[— | passo exato + Rodada n/3 por objetivo + motivo]`
+- [passo, saldo e rodada n/GP-04 por objetivo, versão e motivo]
 
 ## Próxima Unidade e Prompt de Retomada
 - **Próxima unidade:** `[ID — arquivo]`

@@ -14,5 +14,5 @@
 - **Arquivos sensíveis detectados (só pelo nome):** [nenhum | caminhos + se está no Git]
 - **Pontos frágeis / dívida técnica visível:** [resumo curto]
 
-## 3. Decisões Deduzidas do Código (`INFERRED` → confirmar com usuário)
-- [stack / banco / arquitetura detectada]
+## 3. Decisões deduzidas do código (`INFERRED`)
+- [fato técnico observado e dúvida de escopo a confirmar, se existir]

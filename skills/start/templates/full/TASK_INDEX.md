@@ -6,10 +6,10 @@
 
 ## Unidades de Trabalho (`TASKS/INDEX.md`)
 
-| ID | Objetivo Curto | Estado | Handoff |
-| :--- | :--- | :--- | :--- |
-| `ONBOARDING` | Guardrails e contexto inicial | `DONE` | `.memory/TASKS/HANDOFF_ONBOARDING.md` |
-| `PRD-001` | Requisitos da 1ª entrega | `READY` | — |
+| ID | Objetivo curto | Estado local | Handoff | Integração |
+| :--- | :--- | :--- | :--- | :--- |
+| `ONBOARDING` | Regras e contexto inicial | `DONE` | `.memory/TASKS/HANDOFF_ONBOARDING.md` | [branch pendente ou destino confirmado] |
+| `PRD-001` | Requisitos da primeira entrega | `READY` | — | — |
 
 ## Próxima Unidade
 - **ID:** `PRD-001`

@@ -8,7 +8,7 @@
 
 ## Contexto do Bloqueio
 - **Objetivo travado:** [descrição]
-- **Rodadas gastas:** `[n/3]`
+- **Rodadas gastas:** `[n/GP-04, máximo 3]`
 
 ## Tentativas e Evidências Reais
 1. **Rodada 1:** [hipótese testada] → `[comando]` → `[erro resumido]`

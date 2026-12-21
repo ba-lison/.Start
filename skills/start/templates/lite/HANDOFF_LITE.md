@@ -10,16 +10,17 @@
 - [resumo direto das entregas e arquivos alterados]
 
 ## Verificação Comprovada
-- `[comando rodado]` → `[resultado real]`
+- [critério, TDD ou prova direta, comando e resultado observado, limitações]
+- [parecer independente, versão, força da revisão, rodada, gravidade e onde olhar]
 
 ## Decisões Desta Sessão
 - `[nenhuma | DEC-xxx: resumo em 1 linha]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Rodadas Usadas)
-- `[— | passo exato onde parou + contador Rodada n/3 por objetivo]`
+- [passo, versão, contador n/GP-04 por objetivo e motivo]
 
 ## Pendências / Próximo Passo
-- [próxima entrega ou pendência anotada]
+- [próxima entrega ou ID da pendência no índice]
 
 ## Prompt para o Próximo Chat
 ```text

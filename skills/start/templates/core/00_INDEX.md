@@ -4,7 +4,7 @@
 > ler quando: primeiro arquivo de todo chat, logo após `AGENTS.md`
 > atualizar quando: fechamento de toda unidade (`DONE`, `PAUSED` ou `BLOCKED`)
 > atualizado_em: YYYY-MM-DD
-> versao_start: 4.0.0
+> versao_start: 5.0.0
 > trilho: FULL
 
 ## Estado Atual
@@ -17,6 +17,7 @@
 - **unidade:** `[ONBOARDING | BUILD001_S01_T01]`
 - **estado:** `[DONE | PAUSED | BLOCKED]`
 - **handoff:** `.memory/TASKS/HANDOFF_[UNIDADE].md`
+- **integração:** [direta confirmada | pendente na branch ... | PR e commit integrado]
 
 ## Próxima Unidade
 - **unidade:** `[PRD-001 | PLANO-BUILD001 | BUILD001_S01_T01 | a definir pelo usuário]`
