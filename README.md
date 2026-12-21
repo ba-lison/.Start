@@ -28,30 +28,34 @@ Você sabe o que o programa precisa fazer. Pede a um agente de IA, ele escreve o
 - A conversa nova não lembra o que foi combinado, e você explica tudo de novo.
 - Ele tenta consertar, erra, tenta outra vez, e ninguém diz quando parar.
 - Quem escreveu o código é o mesmo que diz que está certo.
-- Você não sabe revisar código, então aceita sem conferir.
+- Você não sabe revisar código, então pode ficar difícil conferir.
 - A mudança entra no programa antes de outra pessoa ou agente olhar.
 
 ## O que o .Start resolve
 
 O .Start é uma skill (um conjunto de instruções que o agente segue) para quem não programa e quer construir o próprio software.
 
-Você decide o que o produto faz. O agente cuida das escolhas técnicas, mostra como comprovou o resultado e, por padrão, não exige que você leia código nem use o terminal no dia a dia. Quando voltar ao projeto, ele retoma do que ficou registrado. Quando não consegue resolver, para e pergunta.
+Você decide o que o produto faz. O agente cuida das escolhas técnicas, mostra como comprovou o resultado e, por padrão, não exige que você leia código nem use o terminal no dia a dia. Quando voltar ao projeto, ele retoma do que ficou registrado. O .Start orienta o agente a parar e perguntar quando esgota as tentativas ou encontra um bloqueio.
 
 ## Como resolve
 
-- **Memória do projeto.** O combinado fica na pasta <code>.memory/</code>, dentro do seu projeto. Antes de continuar, o agente lê essa memória e confere o estado real dos arquivos.
-- **Dois trilhos.** Trabalho pequeno e de baixo risco vai pelo <code>LITE</code>. Produto com várias partes vai pelo <code>FULL</code>, dividido em etapas.
-- **Quem executa não revisa.** Outro agente, numa conversa limpa, recebe só a mudança, os critérios e as provas. Se for o mesmo modelo de IA, o resumo avisa que a revisão é mais fraca. Sem revisor independente, a entrega para.
-- **Explicação antes de juntar.** Juntar é levar a mudança para a versão principal do programa. Por padrão, o agente conta o que fez, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. No trabalho pequeno salvo direto na versão principal, o resumo chega depois.
-- **Juntar sem novo pedido, só se você quiser.** Essa opção vem desligada. Se você a autorizar antes, dizendo para quais entregas vale (opção <code>GP-13</code>), o agente junta o PR e envia o resumo logo depois.
-- **Limite de rodadas.** São no máximo três tentativas com verificação por objetivo. Se o mesmo erro voltar sem uma ideia nova, ele para antes.
-- **Teste antes do código, onde dá para testar.** Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, o agente escreve o teste primeiro e o vê falhar antes de fazer a solução. O nome disso é TDD.
-- **Um PR por Sprint no FULL.** Com GitHub, cada Sprint (um bloco curto de trabalho) vira um pedido de integração, o PR. No <code>LITE</code>, a mudança revisada vai direto para a versão principal quando o projeto permite.
-- **Você escolhe como participar.** O padrão é decidir pelo resultado. Se quiser revisar o código, o agente entrega também a diferença e os testes. A revisão independente vale nos dois casos.
+O combinado fica na pasta <code>.memory/</code>, dentro do seu projeto. Antes de continuar, o agente lê essa memória e confere o estado real dos arquivos. Trabalho pequeno e de baixo risco vai pelo <code>LITE</code>. Produto com várias partes vai pelo <code>FULL</code>, dividido em etapas.
+
+Antes de a mudança entrar no programa:
+
+- Quem executa não revisa. Outro agente, numa conversa limpa, recebe só a mudança, os critérios e as provas. Se for o mesmo modelo de IA, o resumo avisa que a revisão é mais fraca. Sem revisor independente, a entrega para.
+- Juntar é levar a mudança para a versão principal do programa. Por padrão, o agente conta o que fez, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. No trabalho pequeno salvo direto na versão principal, o resumo chega depois.
+- Juntar sem novo pedido vem desligado. Se você autorizar antes, dizendo para quais entregas vale (opção <code>GP-13</code>), o agente aceita o pedido para juntar a mudança (PR) e envia o resumo logo depois.
+
+Durante o trabalho, são no máximo três tentativas com verificação por objetivo. Se o mesmo erro voltar sem uma ideia nova, o agente para antes. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele escreve o teste primeiro e o vê falhar antes de fazer a solução. O nome disso é TDD.
+
+No <code>FULL</code> com GitHub, o agente recomenda um PR por Sprint (um bloco curto de trabalho). A entrega também pode ser por tarefa, conforme o combinado. No <code>LITE</code>, a mudança revisada vai direto para a versão principal quando o projeto permite.
+
+O padrão é você decidir pelo resultado. Se quiser revisar o código, o agente entrega também a diferença e os testes. A revisão independente vale nos dois casos.
 
 ## Comece agora
 
-1. **Instale a skill.** No terminal, com o Node.js instalado:
+1. **Instale a skill.** No terminal, tendo o Node.js com npm/npx disponível ([baixe o Node.js na página oficial](https://nodejs.org/pt-br/download)):
 
        npx skills add ba-lison/.Start
 
@@ -113,8 +117,8 @@ Antes de criar ou alterar qualquer arquivo, o agente lê o que existe, recomenda
 4. **Revisão:** outro agente, em sessão limpa.
 5. **Explicação:** em linguagem simples.
 
-- **LITE:** commit direto na versão principal, quando permitido.
-- **FULL:** um PR por Sprint curta com GitHub; sem GitHub, merge local com o seu sim.
+- **LITE:** salvar a mudança na versão principal, quando permitido.
+- **FULL:** com GitHub, o agente recomenda um PR por Sprint curta, mas a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, juntar a mudança no computador, com o seu sim.
 - **Rodadas:** no máximo três por objetivo; depois o agente para e pergunta.
 
 Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
