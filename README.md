@@ -5,7 +5,7 @@
 
 <h1 align="center">.Start</h1>
 
-<p align="center">Skill para agentes de IA que constroem software a pedido de pessoas sem experiência em programação. Um agente executa, outro revisa e a entrega é explicada em linguagem comum.</p>
+<p align="center">Uma skill que serve de framework para o seu time de agentes de IA. Com ela, você constrói software sem saber programar.</p>
 
 <p align="center">
   <img alt="formato: skill" src="https://img.shields.io/badge/formato-skill-16295C?style=flat-square&amp;labelColor=131721">
