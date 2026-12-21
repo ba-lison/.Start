@@ -127,7 +127,7 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
 5. **Explicação:** em linguagem comum.
 
 - **LITE:** salvar a mudança na versão principal, quando permitido.
-- **FULL:** com GitHub, o agente recomenda um PR por Sprint curta, mas a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, juntar a mudança no computador, após aprovação.
+- **FULL:** com GitHub, o agente recomenda um PR por Sprint curta, mas a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, o padrão é uma branch separada e juntar a mudança no computador após aprovação; na entrega por tarefa direto na versão principal, cada tarefa é revisada antes de ser salva.
 - **Rodadas:** no máximo três por objetivo; depois o agente para e pergunta.
 
 Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
