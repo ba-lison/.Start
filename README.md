@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-grafite.svg">
-  <img src="assets/readme/hero-papel.svg" alt=".Start · Processo e memória para agentes de IA" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
+  <img src="assets/readme/capa-claro.png" alt=".Start · Construa software com agentes de IA, sem precisar programar" width="100%">
 </picture>
 
 <h1 align="center">.Start</h1>
@@ -8,9 +8,9 @@
 <p align="center">Peça software em português, sem precisar ler código. Um agente constrói, outro confere e você recebe a explicação em linguagem simples.</p>
 
 <p align="center">
-  <img alt="formato: skill" src="https://img.shields.io/badge/formato-skill-4C6972?style=flat-square&amp;labelColor=202725">
-  <img alt="idioma: pt-BR" src="https://img.shields.io/badge/idioma-pt--BR-5C6554?style=flat-square&amp;labelColor=202725">
-  <a href="https://github.com/ba-lison/.Start/blob/main/LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-5C6554?style=flat-square&amp;labelColor=202725"></a>
+  <img alt="formato: skill" src="https://img.shields.io/badge/formato-skill-16295C?style=flat-square&amp;labelColor=131721">
+  <img alt="idioma: pt-BR" src="https://img.shields.io/badge/idioma-pt--BR-16295C?style=flat-square&amp;labelColor=131721">
+  <a href="https://github.com/ba-lison/.Start/blob/main/LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-16295C?style=flat-square&amp;labelColor=131721"></a>
 </p>
 
 <p align="center">
@@ -76,8 +76,8 @@ No LITE, escopo e regras são confirmados em um bloco curto, a implementação p
 ### Fluxo de entrada
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/demo-arquitetura-grafite.svg">
-  <img alt="Diagrama: diagnóstico inicial, trilhos LITE e FULL, revisão independente e limite de três rodadas" src="assets/readme/demo-arquitetura-papel.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
+  <img alt="Diagrama: diagnóstico inicial, trilhos LITE e FULL, revisão independente e limite de três rodadas" src="assets/readme/fluxo-claro.png" width="100%">
 </picture>
 
 Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
@@ -131,15 +131,15 @@ Os materiais de pesquisa mantêm a atribuição a seus autores e fontes originai
 
 Desenvolvido por [Alison Cruz](https://github.com/ba-lison) · **BALISON**.
 
-Distribuído sob a [licença MIT](https://github.com/ba-lison/.Start/blob/main/LICENSE).
+Distribuído sob a [licença MIT](LICENSE).
 
 ---
 
 <p align="center">
   <a href="https://github.com/ba-lison">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-grafite.svg">
-      <img src="assets/readme/assinatura-papel.svg" alt="Alison · BALISON" width="280" height="28">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-escuro.svg">
+      <img src="assets/readme/assinatura-claro.svg" alt="Alison · BALISON" width="280">
     </picture>
   </a>
   <br>
