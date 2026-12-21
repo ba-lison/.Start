@@ -8,8 +8,8 @@ A v5 é feita para quem não tem experiência em programação. Você diz o resu
 
 - **Perfil.** No primeiro contato, o agente pergunta se você quer revisar o código. O padrão é não desenvolvedor: ninguém pede que você leia código. No perfil desenvolvedor, você recebe também a diferença e os testes.
 - **Quem executa não revisa.** Outro agente, em sessão limpa, confere cada entrega. Se a ferramenta não abrir outra sessão, o agente entrega um texto para você colar em uma conversa nova. Sem revisor independente, a entrega para.
-- **Explicação antes de juntar.** O que foi feito, como foi conferido, o que o revisor achou e o que fazer se der problema. No commit direto, o resumo chega depois, com o resultado. O merge automático de PR vem desligado.
-- **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD). Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
+- **Explicação antes de juntar.** Por padrão, o agente conta o que foi feito, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. No commit direto, o resumo chega depois, com o resultado. O merge automático de PR vem desligado; se você o autorizar antes, com escopo definido (`GP-13`), o agente junta o PR sem novo pedido e envia o resumo logo depois.
+- **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD) quando há execução confiável do teste. Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
 - **Entrega por trilho.** No `LITE`, commit direto na versão principal quando permitido. No `FULL` com GitHub, um pedido de integração (PR) por Sprint curta; sem GitHub, merge local com o seu sim.
 - **Gravidade dos achados.** Grave (percebe em um segundo de uso) bloqueia. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado ou criem risco. São no máximo três rodadas por objetivo.
 

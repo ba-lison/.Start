@@ -31,7 +31,7 @@ Na versão 5:
 
 - **Quem executa não revisa.** Outro agente, em uma sessão limpa, confere a mudança, os critérios e as provas. Se for o mesmo modelo, o resumo avisa que a revisão é mais fraca. Sem revisor independente, a entrega para.
 - **Seu perfil é combinado no começo.** O padrão é <code>nao_desenvolvedor</code>: você decide pelo resultado. Em <code>desenvolvedor</code>, recebe também a diferença de código e os testes. A revisão independente vale nos dois.
-- **Explicação antes de juntar.** Para levar uma branch ou um PR à versão principal, o agente conta o que foi feito, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. O merge automático de PR vem desligado.
+- **Explicação antes de juntar.** Por padrão, para levar uma branch ou um PR à versão principal, o agente conta o que foi feito, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. O merge automático de PR vem desligado; se você o autorizar antes, com escopo definido (<code>GP-13</code>), o agente junta o PR sem novo pedido e envia o resumo logo depois.
 
 ## Demonstração e recursos
 
@@ -51,7 +51,7 @@ No LITE, escopo e regras são confirmados em um bloco curto, a implementação p
 
    | Tipo de mudança | Como é comprovada |
    | --- | --- |
-   | Regra de negócio, cálculo, API ou erro que dá para reproduzir | Teste escrito antes do código (TDD): primeiro falha, depois passa. |
+   | Regra de negócio, cálculo, API ou erro que dá para reproduzir | Quando há execução confiável do teste, ele é escrito antes do código (TDD): primeiro falha, depois passa. |
    | Texto, documentação ou aparência | Conferência contra o combinado, exemplos executados ou a tela. |
    | Integração com programa de CAD | Aplicativo, versão, desenho de referência, ação e resultado observado. |
 

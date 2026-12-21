@@ -145,7 +145,7 @@ Atualizar também a detecção de versão e as referências de entrada, fases, d
 
 ## 6. Riscos e limites
 
-- **Revisão indisponível.** Se GP-02 for zero, respeitar a restrição. Usar outra sessão de revisão autorizada ou declarar autorrevisão onde o perfil aceitar. STANDARD mantém revisão e CI. CRITICAL mantém aprovações separadas. Se faltar uma exigência, bloquear.
+- **Revisão indisponível.** Se GP-02 for zero, respeitar a restrição. Usar outra sessão de revisão autorizada ou declarar autorrevisão onde o perfil aceitar. STANDARD mantém revisão e CI. CRITICAL mantém aprovações separadas. Se faltar uma exigência, bloquear. *(Proposta superada: a regra final exige [revisão independente](../../../skills/start/references/revisao-e-integracao.md) em qualquer perfil, sem autorrevisão.)*
 - **Versão diferente da demonstrada.** Conferir o identificador do commit na hora de integrar. A [opção de conferência da versão proposta](https://cli.github.com/manual/gh_pr_merge) protege a ponta da branch. Conferir a base separadamente. Evitar merge automático e atalhos administrativos.
 - **Exposição indevida.** Revisar também a memória e o histórico incluídos no envio. Compartilhar só evidência adequada ao destino. Se o material for privado, parar antes de publicar.
 - **Burocracia.** Deixar de fora Issues, documento de TDD, percentual universal de cobertura, robô obrigatório, PR por ajuste visual e instalações automáticas. Um PR grande demais para explicar em uma demonstração pede divisão.
