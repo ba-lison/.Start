@@ -24,7 +24,7 @@
 
 Na construção de software com um agente de IA, quem não programa pode se deparar com estas situações:
 
-- Uma conversa nova não tem acesso ao que foi combinado nas anteriores.
+- Uma conversa nova pode não ter acesso ao que foi combinado anteriormente.
 - Tentativas de correção podem se repetir sem um limite definido.
 - O agente que escreve o código pode ser o mesmo que avalia o resultado.
 - Conferir uma mudança pela leitura do código exige saber programar.
@@ -40,7 +40,7 @@ A pessoa decide o que o produto faz. O agente cuida das escolhas técnicas e mos
 
 O combinado fica na pasta <code>.memory/</code> do projeto. Antes de continuar, o agente lê essa memória e confere o estado dos arquivos. Trabalho pequeno e de baixo risco segue o trilho <code>LITE</code>. Produto com várias partes ou de risco maior segue o trilho <code>FULL</code>, dividido em etapas.
 
-Antes de a mudança ser juntada à versão principal do programa:
+Na revisão e na entrega da mudança:
 
 - O agente que executou não revisa. Outro agente, em uma conversa nova e sem o histórico da execução, recebe a mudança, os critérios e as provas. Se os dois usam o mesmo modelo de IA, o resumo registra que a revisão é mais fraca. Sem revisor independente, a entrega para.
 - Por padrão, o agente informa o que fez, como conferiu, o que o revisor apontou e o que fazer em caso de problema, e pede aprovação para juntar. No trabalho pequeno salvo direto na versão principal, o resumo é entregue depois.
@@ -54,7 +54,7 @@ No perfil padrão, a pessoa decide pelo resultado. No perfil de desenvolvedor, o
 
 ## Começar a usar
 
-1. **Instalar a skill.** Requer Node.js com npm/npx disponível ([página oficial de download](https://nodejs.org/pt-br/download)). No terminal:
+1. **Instalar a skill.** Requer Node.js com npm/npx disponível ([página oficial de download](https://nodejs.org/)). No terminal:
 
        npx skills add ba-lison/.Start
 
