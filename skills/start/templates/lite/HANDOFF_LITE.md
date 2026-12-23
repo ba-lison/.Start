@@ -18,7 +18,7 @@
 - `[nenhuma | DEC-xxx: resumo em 1 linha]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Rodadas Usadas)
-- [passo, versão, rodada n/GP-04 e motivo. Construção que não passou na própria prova: o que foi tentado]
+- [passo, versão, rodada n/GP-04 e motivo. Construção parada: o tentado e os arquivos sem commit]
 
 ## Pendências / Próximo Passo
 - [próxima entrega ou ID da pendência no índice]

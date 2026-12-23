@@ -9,7 +9,7 @@
 1. **Quando delegar:** apenas subtarefas independentes, bem delimitadas e verificáveis (ou pesquisa pesada de leitura de código que sujaria sua janela principal). Não delegue edições triviais de 5 linhas. Delegar é opcional, exceto os papéis de teste e correção do [ciclo de entrega](revisao-e-integracao.md), que sempre vão para um agente novo.
 2. **Escolha da pessoa:** com `GP-02 = nao`, não use subagentes e siga [sem auxiliares](revisao-e-integracao.md).
 3. **Isolamento de escrita em paralelo:** dois subagentes rodando em paralelo **NUNCA** podem receber o mesmo arquivo em `ARQUIVOS PERMITIDOS`.
-4. **Prova (GF-04):** confirme comandos, resultados e versão entregue. Quem constrói pode testar. O teste da entrega cabe a outro agente (GF-14).
+4. **Prova (GF-04):** confirme comandos, resultados e versão entregue. Só faça commit com a prova passando. Quem constrói pode testar. O teste da entrega cabe a outro agente (GF-14).
 5. **Centralização:** somente você (orquestrador) conversa com o usuário, registra `DEC-xxx`, atualiza `.memory/`, executa `git commit`, envia a branch e publica no PR o parecer do subagente. O subagente escreve só nos `ARQUIVOS PERMITIDOS` do papel dele e no `DETALHE`, nunca no resto de `.memory/`. Quem testa não tem arquivo permitido, e o `DETALHE` dele é o parecer. Antes de commitar o fechamento da unidade, absorva o que for útil de `.memory/_rascunho/` no handoff e respeite GF-02 antes de limpar qualquer arquivo.
 
 ---

@@ -61,7 +61,7 @@
    - **Trilho `FULL`:** leia `.memory/00_INDEX.md`, `.memory/PROJECT_GUARDRAILS.md`, `.memory/PROJECT_CONTEXT.md`, `.memory/DECISIONS.md` (`ACTIVE`), o último `HANDOFF` citado, o arquivo da próxima unidade (`PRD` / `SDD` / `Task` / `Sprint`) e a fase correspondente em `references/fases-full.md`.
 2. **Conferência da Realidade no Git (`GF-01` — Sem Alterar Nada):**
    - Confira `git status --porcelain` e `git log -n 3 --oneline`.
-   - Há commits novos feitos por fora do último handoff ou mudanças não commitadas no workspace? Commits do ciclo anotados no handoff não contam. Se houver, relate em 2 linhas e pergunte como tratar antes de editar.
+   - Há commits ou mudanças sem commit que o último handoff não registra? Commits do ciclo e construção parada anotados nele não contam: continue sem perguntar. Se houver, relate em 2 linhas e pergunte como tratar antes de editar.
    - Recupere o passo e o saldo de rodadas. Em `BLOCKED`, resolva primeiro a causa com o usuário. Se houver entrega aberta, [retome por ela](revisao-e-integracao.md) antes de avançar.
 3. **Aviso ou conversa inicial:**
    - Unidade já combinada: avise em até 5 linhas (unidade, escopo, fora de escopo, verificação) e siga.
@@ -72,7 +72,7 @@
    - Atualize decisões, índice e handoff. No FULL atualize também o índice de tarefas e, para mudança visível, o histórico de alterações. Preserve os contadores e as pendências. Não apague rascunhos sem autorização.
    - Faça um único commit local por unidade conforme GF-11 e GP-05. Não repita o fechamento descrito no trilho.
    - No trilho `FULL`, avise e siga para a próxima unidade na mesma conversa. Ao pausar ou terminar, entregue resumo curto + hash do `HEAD` + bloco de continuidade.
-   - **Se o contexto compactar ou bater o limite `GP-10` no meio da tarefa:** avise o usuário, salve handoff com status `PAUSED` anotando o passo exato e as rodadas usadas, faça commit `wip(<escopo>): pausa segura [UNIDADE]` (se autorizado/seguro) e **PARE**.
+   - **Se o contexto compactar ou bater o limite `GP-10` no meio da tarefa:** avise o usuário, salve handoff com status `PAUSED` anotando o passo exato e as rodadas usadas, faça commit `wip(<escopo>): pausa segura [UNIDADE]` só com a prova passando (sem ela, anote no handoff os arquivos sem commit) e **PARE**.
 
 ---
 

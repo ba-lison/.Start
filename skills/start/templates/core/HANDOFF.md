@@ -22,7 +22,7 @@
 - **Pendências fora de escopo anotadas:** `[nenhuma | PEND-xxx]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Contador de Rodadas)
-- [passo, rodada n/GP-04, versão e motivo. Construção que não passou na própria prova: o que foi tentado]
+- [passo, rodada n/GP-04, versão e motivo. Construção parada: o tentado e os arquivos sem commit]
 
 ## Próxima Unidade e Prompt de Retomada
 - **Próxima unidade:** `[ID — arquivo]`

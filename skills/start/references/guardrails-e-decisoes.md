@@ -73,7 +73,7 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo
 Escolha por comportamento antes de implementar. Registre o critério, a prova e o resultado no handoff. Aplique também as verificações de risco acima.
 
 - Regra de negócio, cálculo, API ou erro reproduzível com execução confiável → **TDD**. Escreva um teste pequeno, rode e observe a falha pelo motivo esperado. Implemente o mínimo, rode até passar e reorganize o código mantendo o teste verde. Inclua caso de borda e proteja o que já funcionava.
-- Teste que já passa ou ambiente quebrado não prova a falha. Investigue antes de avançar. A falha esperada faz parte da construção e não gasta rodada. Identifique teste posterior como tal.
+- Teste que já passa ou ambiente quebrado não prova a falha. Investigue antes de avançar. A falha esperada faz parte da construção, não gasta rodada e só entra em commit com o código que a faz passar. Identifique teste posterior como tal.
 - Texto, documentação ou visual → confira a mudança contra o aceite, execute exemplos ou mostre a tela. Integração CAD → registre aplicativo, versão, desenho de referência, ação e resultado real. Teste a lógica isolável separadamente.
 - Sem execução confiável, combine uma prova alternativa real. Uma prova obrigatória ausente bloqueia. Reduzir o combinado exige D-10. Instalar infraestrutura requer GF-07.
 
