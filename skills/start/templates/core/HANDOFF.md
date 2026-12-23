@@ -14,7 +14,7 @@
 
 ## Verificação Comprovada
 - `[requisito e critério]` → [teste que falhou pelo motivo previsto e depois passou | prova direta e motivo] → [comando, resultado e limites]
-- **Parecer:** [rodada n/GP-04, quem testou, força do teste, versão e base, resultado e link no PR. Sem GitHub, o parecer aqui | previsto no fechamento]
+- **Parecer:** [rodada n/GP-04, quem testou, força do teste, versão e principal testadas, resultado e link no PR. Sem GitHub, o parecer aqui | previsto no fechamento]
 - **Entrega:** [branch, base, destino, PR #n ou local, commit aprovado e próximo passo]
 
 ## Decisões e Pendências do Chat
@@ -22,7 +22,7 @@
 - **Pendências fora de escopo anotadas:** `[nenhuma | PEND-xxx]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Contador de Rodadas)
-- [passo, rodada n/GP-04, versão e motivo]
+- [passo, rodada n/GP-04, versão e motivo. Construção que não passou na própria prova: o que foi tentado]
 
 ## Próxima Unidade e Prompt de Retomada
 - **Próxima unidade:** `[ID — arquivo]`

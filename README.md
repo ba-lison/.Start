@@ -40,7 +40,7 @@ A pessoa decide o que o produto faz. O agente cuida das escolhas técnicas e mos
 
 O combinado fica na pasta <code>.memory/</code> do projeto. Antes de continuar, o agente lê essa memória e confere o estado dos arquivos. Trabalho pequeno e de baixo risco segue o trilho <code>LITE</code>. Produto com várias partes ou de risco maior segue o trilho <code>FULL</code>, dividido em etapas.
 
-Na primeira conversa, você combina o que será feito, quantas rodadas de correção cabem (a sugestão é 3) e se o agente pode abrir outros agentes sozinho. Esse sim vale para criar uma branch (uma linha separada de trabalho), editar os arquivos combinados, salvar, enviar a branch, abrir o PR (o pedido para juntar a mudança à versão principal) e comentar e corrigir nele. Depois disso, o normal é um único pedido, o do merge, que junta a mudança à versão principal.
+Na primeira conversa, você combina o que será feito, quantas rodadas de correção cabem (a sugestão é 3) e se o agente pode abrir outros agentes sozinho. Esse sim vale para criar uma branch (uma linha separada de trabalho), editar os arquivos combinados, salvar, enviar a branch, abrir o PR (o pedido para juntar a mudança à versão principal) e comentar e corrigir nele. Ele também diz o que vai enviar, para onde, se o repositório é público e se o envio dispara algo fora dele. Se o envio publicar para clientes ou custar dinheiro, pede um sim próprio antes. Depois disso, o normal é um único pedido, o do merge, que junta a mudança à versão principal.
 
 Na entrega da mudança:
 
@@ -127,14 +127,15 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
-  <img alt="Diagrama de cinco passos em sequência: conversa inicial, branch e PR, teste por outro agente, correção por um agente novo quando o teste reprova, com seta de volta ao teste, e a pergunta “Posso fazer o merge?”. Abaixo, LITE e FULL vão por branch e PR, e as rodadas são escolhidas pela pessoa, com sugestão de 3. O mesmo conteúdo está na lista abaixo." src="assets/readme/fluxo-claro.png" width="100%">
+  <img alt="Diagrama do fluxo: conversa inicial, branch e PR, teste por outro agente e merge, que só acontece com parecer aprovado. Se o teste reprova, um agente novo corrige e a versão volta ao teste. A lista abaixo repete o conteúdo." src="assets/readme/fluxo-claro.png" width="100%">
 </picture>
 
-1. **Conversa inicial:** o pedido, como testar, as rodadas e os ajudantes.
+1. **Conversa inicial:** o pedido, como testar, as rodadas, os ajudantes e o que vai ser enviado.
 2. **Branch e PR:** o trabalho fica fora da versão principal.
 3. **Teste:** outro agente testa de verdade e escreve o parecer.
-4. **Correção:** se reprovou, um agente novo corrige e outro testa de novo.
-5. **Merge:** com o parecer aprovado, o agente pergunta "Posso fazer o merge?".
+4. **Merge:** só com o parecer aprovado, o agente pergunta "Posso fazer o merge?". Se a versão principal mudou depois do teste, ele atualiza a branch e pede um novo teste antes.
+
+Se o teste reprova, um agente novo corrige e a versão corrigida volta ao passo 3.
 
 - **LITE e FULL:** toda mudança vai por branch separada e PR. Sem GitHub, a branch fica no computador. O merge só acontece com o seu sim.
 - **FULL:** um PR por Sprint curta (padrão) ou por tarefa.

@@ -12,13 +12,13 @@
 ## Verificação Comprovada
 - [critério, TDD ou prova direta, comando e resultado observado, limitações]
 - **Entrega:** [branch, base, destino, PR #n ou local, commit aprovado]
-- **Parecer:** [rodada n/GP-04, quem testou, força do teste, versão e base e resultado. Sem GitHub, o parecer inteiro aqui]
+- **Parecer:** [rodada n/GP-04, quem testou, força do teste, versão e principal testadas e resultado. Sem GitHub, o parecer inteiro aqui]
 
 ## Decisões Desta Sessão
 - `[nenhuma | DEC-xxx: resumo em 1 linha]`
 
 ## Se `PAUSED` ou `BLOCKED` (Onde Parei & Rodadas Usadas)
-- [passo, versão, rodada n/GP-04 e motivo]
+- [passo, versão, rodada n/GP-04 e motivo. Construção que não passou na própria prova: o que foi tentado]
 
 ## Pendências / Próximo Passo
 - [próxima entrega ou ID da pendência no índice]
