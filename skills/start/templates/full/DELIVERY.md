@@ -25,7 +25,7 @@
 
 ## 4. Resumo para a pessoa (GP-12)
 
-Identifique a entrega, o PR e o destino sem termos técnicos. Antes do merge, peça o sim. Só com GP-13 ligado a pedido da pessoa, envie o bloco depois, com o resultado no lugar da pergunta.
+Identifique a entrega, o PR e o destino sem termos técnicos. Antes do merge, sempre peça o sim.
 
 ```text
 O QUE FOI FEITO
@@ -37,5 +37,6 @@ O QUE FICOU PARA DEPOIS
 O teste por agente tem limites. Experimentar o produto continua valendo.
 SE DER PROBLEMA
 [O que você vai notar e como podemos voltar atrás.]
+[Só se houver: o merge também publica X para Y.]
 Posso fazer o merge?
 ```

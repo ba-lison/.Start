@@ -11,11 +11,11 @@ A v5 é feita para quem não tem experiência em programação. Você diz o resu
 - **Quem executa não confere.** Outro agente, em sessão limpa, testa de verdade sem mudar o código e escreve o parecer no PR, com versão, passos, esperado, observado e o resultado (`APROVADO`, `REPROVADO` ou `INCOMPLETO`). Com uma conta só no GitHub, o parecer fica como comentário, porque o GitHub não deixa aprovar o próprio PR.
 - **Reprovou.** Um agente novo corrige no mesmo PR e outro novo testa, até aprovar ou acabar o limite. Acabou o limite: o agente para e explica o que falhou, o que foi tentado e o que ficou guardado, com opções.
 - **Sem agentes auxiliares.** Se você preferir, o agente passa uma frase curta, como "/start revise o PR 12", para você colar numa conversa nova.
-- **Um pedido no fim.** Com o parecer aprovado, o agente explica o resultado e pergunta "Posso fazer o merge?". Ele ainda para antes de gastar dinheiro, mexer com senha ou segurança, apagar algo seu fora do combinado, publicar para clientes, instalar algo não combinado ou mudar o pedido. O merge sem perguntar (`GP-13`) vem desligado.
+- **Um pedido no fim.** Com o parecer aprovado, o agente explica o resultado e pergunta "Posso fazer o merge?". Ele ainda para antes de gastar dinheiro, mexer com senha ou segurança, apagar, mover ou substituir algo que já era seu, publicar para clientes, instalar algo não combinado ou mudar o pedido. O merge sempre pede o seu sim. Se o merge também publicar algo, a pergunta diz isso.
 - **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD) quando há execução confiável do teste. Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
 - **Gravidade dos achados.** Grave (percebe em um segundo de uso) reprova. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado ou criem risco.
 
-Vindo da 5.0: na primeira conversa, o agente mostra o que muda e pede um sim antes de atualizar as regras, sem perder decisões. Vindo da v4: o agente entra no modo `MIGRAR`, mostra as regras lado a lado e só grava depois da sua aprovação.
+Vindo da 5.0: na primeira conversa, o agente mostra o que muda e pede um sim antes de atualizar as regras, sem perder decisões. Uma autorização antiga de merge sem perguntar (`GP-13`) deixa de valer. Vindo da v4: o agente entra no modo `MIGRAR`, mostra as regras lado a lado e só grava depois da sua aprovação.
 
 ---
 

@@ -71,18 +71,18 @@ Ao fechar cada unidade, avise e siga. Os pedidos de sim são os do [ciclo de ent
 2. Com `GP-01 = Sprint`, use a branch da Sprint em todas as tarefas dela. Com `Task`, cada tarefa tem branch e PR próprios. Comece da principal com as entregas anteriores já confirmadas no Git.
 3. Implemente só a tarefa e execute a [prova prevista](guardrails-e-decisoes.md). Com `GP-02 = sim`, pode passar tarefas a auxiliares pelo [contrato](contrato-subagente.md), em paralelo só com arquivos 100% disjuntos, e confira a evidência deles (GF-10). Delegar é opcional.
 4. Registre resultados reais, limitações e alterações visíveis. Atualize handoff, `TASKS/INDEX.md` e `00_INDEX.md` e faça um commit (GP-05 e GF-11). `DONE` da tarefa indica conclusão local.
-5. Com `GP-01 = Task`, a tarefa é a entrega: siga o [ciclo de entrega](revisao-e-integracao.md). Com `Sprint`, siga para a próxima tarefa.
+5. Com `GP-01 = Task`, a tarefa é a entrega: siga o [ciclo de entrega](revisao-e-integracao.md). Na última tarefa da Sprint, faça antes o fechamento da Sprint (B), na mesma branch. Com `Sprint`, siga para a próxima tarefa.
 
 ### B. Fechamento da Sprint (`BUILDxxx_Syy_CLOSE`)
 1. Rode build limpa e testes integrados. Confira os critérios e provas da Sprint. Consolide pendências sem duplicar IDs.
-2. Na branch da Sprint (com `Task`, na branch da última tarefa), marque a Sprint `DONE` no arquivo e no índice, registre o handoff e faça o commit de fechamento. Na última Sprint da Build, faça antes, na mesma branch, a Fase 05.
-3. Siga o [ciclo de entrega](revisao-e-integracao.md): PR, teste do conjunto, correções e merge. O merge confirmado no Git encerra a Sprint e libera a próxima.
+2. Na branch da Sprint (com `Task`, na branch da última tarefa, ainda sem PR), marque a Sprint `DONE` no arquivo e no índice, registre o handoff e faça o commit de fechamento.
+3. Ordem única nessa branch: commit da última tarefa, fechamento da Sprint e, na última Sprint da Build, a Fase 05. Só então siga o [ciclo de entrega](revisao-e-integracao.md): PR, teste do conjunto, correções e merge. Com uma única tarefa, tudo isso vai num PR só. Nunca reabra uma branch já integrada. O merge confirmado no Git encerra a Sprint e libera a próxima.
 
 ---
 
 ## Fase 05 — Fechamento da Build, Release e Operação (`BUILDxxx_CLOSE`)
 
-> Pré-condição: Sprints anteriores com merge confirmado no Git. Feita na branch da última entrega da Build, antes do PR dela.
+> Pré-condição: Sprints anteriores com merge confirmado no Git. Feita na branch da última entrega da Build, depois do fechamento da Sprint e antes do PR (Fase 04-B).
 
 1. Confira cobertura de todos os `RF`/`RNF` prometidos no `PRD` da Build.
 2. Rode a suíte ampla de testes + build limpa de produção + checagens de segurança/migração aplicáveis ao perfil.

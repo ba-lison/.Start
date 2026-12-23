@@ -26,7 +26,7 @@
 - `GP-01` só FULL. `GP-02` ajudantes [sim | nao]. `GP-03` 500 caracteres para relatório de execução ou resumo do parecer. `GP-04` [rodadas combinadas por entrega, a partir de 1].
 - `GP-05` commit local ao concluir. `GP-06` combinado no início. `GP-07` branch por entrega.
 - `GP-08` áreas protegidas [segredos e extras]. `GP-09` pt-BR. `GP-10` compactação ou 40 mensagens.
-- `GP-11` [pr | local]. `GP-12` perfil do usuário `nao_desenvolvedor`. `GP-13` merge automático `desligado`.
+- `GP-11` [pr | local]. `GP-12` perfil do usuário `nao_desenvolvedor`. `GP-13` aposentado: o merge sempre pergunta.
 - **Teste:** outro agente em sessão limpa testa cada entrega e escreve o parecer no PR (GF-14).
 
 ## 4. Estado Atual e Ponteiros

@@ -20,7 +20,7 @@
 - `GP-10` **gatilho_pausa_chat:** `compactacao_ou_40_msgs`
 - `GP-11` **integracao:** `[pr | local]`
 - `GP-12` **perfil_usuario:** `nao_desenvolvedor`
-- `GP-13` **merge_sem_perguntar:** `desligado` [só a pedido da pessoa, com DEC de escopo e validade]
+- `GP-13` aposentado na 5.1: o merge sempre pergunta
 
 ## Endurecimentos de Guardrails Fixos (`GF`) e Regras Extras (`GX`)
 - `[nenhuma regra extra | GX-01: descrição e origem]`

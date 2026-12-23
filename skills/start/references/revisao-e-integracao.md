@@ -24,7 +24,7 @@ Com auxiliares (`GP-02 = sim`), o coordenador abre cada papel pelo [contrato](co
 
 ## 3. Parecer
 
-Use o formato do [contrato de teste](contrato-subagente.md). O parecer vai como comentário no PR. Com uma conta só, o GitHub não deixa aprovar o próprio PR, então o resultado fica escrito no comentário, e isso basta para este fluxo. Se quem testa não conseguir comentar, o coordenador publica o texto sem mudança. Sem GitHub, o parecer vai no handoff da branch, e só esse registro entra no commit.
+Use o formato do [contrato de teste](contrato-subagente.md). O parecer vai como comentário no PR. Com uma conta só, o GitHub não deixa aprovar o próprio PR, então o resultado fica escrito no comentário, e isso basta para este fluxo. Sem GitHub, ou se não conseguir comentar, quem testa grava o parecer completo em `.memory/_rascunho/PARECER_r<n>.md` na pasta do projeto, fora da cópia de teste e sem commit. O coordenador publica esse texto sem mudança: no PR ou, sem GitHub, no handoff da branch, num commit só com o parecer e o estado.
 
 Gravidade pela percepção da pessoa:
 - **Grave:** percebe em um segundo de uso. Reprova.
@@ -35,17 +35,19 @@ Pendência anota-se uma vez em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou e
 
 ## 4. Merge (GF-13)
 
-1. Com o parecer APROVADO, mostre o [resumo de entrega](../templates/full/DELIVERY.md) com o número do PR e pergunte "Posso fazer o merge?". Se não couber em linguagem simples, divida a entrega.
-2. Com o sim, confira logo antes do merge: o último commit é o aprovado, ou depois dele só mudou `.memory/` (`git diff --name-only <aprovado> <atual>`); base e destino são os combinados; não há conflito; as verificações obrigatórias do repositório passaram. Respeite as proteções existentes e nunca as contorne. Se o código mudou depois do parecer, a versão nova precisa de teste, na rodada seguinte.
-3. Faça o merge do PR, ou o merge local na principal sem GitHub. Confirme no Git que o commit aprovado entrou no destino (`git merge-base --is-ancestor <commit> <principal>` com saída 0) e conte à pessoa o que mudou.
+1. Com o parecer APROVADO, mostre o [resumo de entrega](../templates/full/DELIVERY.md) com o número do PR e pergunte "Posso fazer o merge?". O merge sempre pergunta. Antes, confira se ele dispara sozinho um efeito externo, como publicar para clientes por uma automação de deploy. Se dispara, a pergunta diz isso com clareza, e o mesmo sim cobre os dois. Se não couber em linguagem simples, divida a entrega.
+2. Com o sim, confira logo antes do merge: depois do commit aprovado só entraram os registros do próprio parecer e do estado (`git diff <aprovado> <atual>`); a principal atualizada não avançou desde a base do parecer (`git merge-base <principal> <atual>`); o destino é o combinado; não há conflito; as verificações obrigatórias passaram; os efeitos do merge são os citados na pergunta. Respeite as proteções existentes e nunca as contorne.
+3. Se algo mudou, não junte. Código, outro arquivo do produto ou outra mudança em `.memory/` (por exemplo, um critério em `DECISIONS.md`) fazem uma versão nova, testada na rodada seguinte. Se só a principal avançou, traga-a para a branch com merge, sem push forçado, e peça novo teste da versão atualizada. Sem conflito, esse teste não gasta rodada, porque a entrega não mudou. Com conflito, resolvê-lo é correção e conta como rodada. Com o novo APROVADO, pergunte de novo.
+4. Junte só o commit conferido: `gh pr merge <n> --match-head-commit <sha>`, com o método que o repositório aceita (`--merge`, `--squash` ou `--rebase`). Se o PR mudou depois da conferência, o comando falha: volte ao item 2. Sem GitHub, `git merge --no-ff <sha>` na principal.
+5. Confirme: com GitHub, `gh pr view <n> --json state` mostra `MERGED`, em qualquer método. Sem GitHub, `git merge-base --is-ancestor <sha> <principal>` sai com 0. Conte à pessoa o que mudou.
 
 O número do PR e o commit aprovado ficam no handoff, dentro da branch, antes do merge. O merge fica registrado no Git e no PR. Não escreva na principal depois dele.
 
-`GP-13` (merge sem perguntar) vem desligado e não é oferecido. Só vale a pedido da pessoa, com escopo registrado em `DECISIONS.md`. Nesse caso, faça as conferências do item 2, junte e envie o resumo com o resultado no lugar da pergunta. Não ligue fila de merge automático na plataforma.
+`GP-13` (merge sem perguntar) foi aposentado na 5.1. O ID fica reservado como histórico, e uma autorização antiga não vale. Não ligue fila de merge automático na plataforma.
 
 ## 5. Limite de rodadas (GF-09)
 
-Uma rodada é uma versão construída ou corrigida mais o teste independente dela. A rodada 1 é A e B. Mostre `Rodada n/<GP-04>`. Não zere a contagem por achado, agente, chat ou commit. Esperar resposta ou teste remoto (`PAUSED`) não gasta rodada.
+Uma rodada é uma versão construída ou corrigida mais o teste independente dela. A rodada 1 é A e B. Mostre `Rodada n/<GP-04>`. Não zere a contagem por achado, agente, chat ou commit. Esperar resposta ou teste remoto (`PAUSED`) não gasta rodada, nem o novo teste só por avanço da principal (seção 4).
 
 - Erro repetido não encerra o ciclo antes do limite, porque o agente novo é a hipótese nova. Se quem constrói ou corrige não consegue fazer a própria prova passar e repete o erro sem hipótese nova, encerra a rodada como REPROVADO e conta o que tentou.
 - Risco grave, segurança ou falta de permissão param na hora, sem esperar o limite.
@@ -53,7 +55,7 @@ Uma rodada é uma versão construída ou corrigida mais o teste independente del
 
 ## 6. Sem auxiliares
 
-Com `GP-02 = nao`, ou se a ferramenta não abrir outra sessão, cada papel roda numa conversa nova, sem histórico, aberta pela pessoa. Dê uma frase curta para colar, como "/start revise o PR 12" ou "/start corrija o PR 12" (no Codex, `$start`). Sem GitHub, cite a branch: "/start teste a branch `corrige-detalhes`". O `/start` aciona a skill mesmo antes de a principal ter `.memory/`. A conversa nova acha o resto no PR e na branch. Quem corrige trabalha na branch do PR, de preferência em outra worktree. Enquanto isso, use `PAUSED`. Quando a pessoa voltar, leia o PR ou o handoff e siga o ciclo. Sem nenhuma sessão independente possível, `BLOCKED`.
+Com `GP-02 = nao`, ou se a ferramenta não abrir outra sessão, cada papel roda numa conversa nova, sem histórico, aberta pela pessoa na pasta do projeto. Dê uma frase curta para colar: "/start teste o PR 12" ou "/start corrija o PR 12" (no Codex, `$start`). Sem GitHub, cite a branch: "/start teste a branch `corrige-detalhes`" ou "/start corrija a branch `corrige-detalhes`". O `/start` aciona a skill mesmo antes de a principal ter `.memory/`. A conversa nova faz o papel inteiro e acha o resto no PR e na branch. Quem testa grava o parecer como na seção 3. Quem corrige parte do último parecer, faz os commits na branch da entrega, envia a branch quando há GitHub e anota no handoff a rodada e o commit novo. Enquanto isso, use `PAUSED`. Quando a pessoa voltar, leia o PR, o handoff ou o arquivo do parecer, publique o parecer local como na seção 3 e siga o ciclo. Sem nenhuma sessão independente possível, `BLOCKED`.
 
 ## 7. Retomada e proteção da principal
 

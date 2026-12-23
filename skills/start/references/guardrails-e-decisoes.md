@@ -10,7 +10,7 @@ O usuário define o escopo. O agente escolhe a implementação e respeita as dec
 - **`D-01`** Mudança de escopo, requisitos ou prioridades que não possa ser inferida do pedido;
 - **`D-05`** Segurança, autenticação, permissões, privacidade ou tratamento de dados sensíveis;
 - **`D-06`** Custo financeiro, chamada externa paga ou ação irreversível;
-- **`D-07`** Apagar, mover, renomear ou sobrescrever arquivo/conteúdo que já existia, fora do escopo combinado;
+- **`D-07`** Apagar, mover, renomear ou substituir por inteiro arquivo/conteúdo que já existia, mesmo dentro do escopo. O sim inicial cobre só editar;
 - **`D-09`** Desvio do escopo aprovado (`00_INDEX.md`, `PRD`, `SDD`, `Task` ou `DEC` ativa);
 - **`D-10`** Aceitar risco conhecido, reduzir/pular verificação ou marcar etapa como `N/A`;
 - **`D-11`** Mudar trilho (`LITE` ↔ `FULL`), modo ou parâmetro de guardrail;
@@ -35,7 +35,7 @@ Recomendo: A, porque [motivo em 1 linha].
 
 ## 2. Parâmetros GP-01 a GP-13
 
-Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo 2). Pergunte em linguagem simples só GP-02, GP-04 e GP-12. Os demais seguem o padrão, com a consequência em uma linha. Um sim aceita o bloco. GP-13 fica desligado e não é oferecido.
+Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo 2). Pergunte em linguagem simples só GP-02, GP-04 e GP-12. Os demais seguem o padrão, com a consequência em uma linha. Um sim aceita o bloco. GP-13 está aposentado.
 
 | ID | Parâmetro | Padrão Recomendado | Opções Válidas |
 | :--- | :--- | :--- | :--- |
@@ -51,10 +51,10 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo
 | `GP-10` | Gatilho de pausa de chat (`PAUSED`) | `compactacao_ou_40_msgs` | Compactação de contexto ou limite de msgs |
 | `GP-11` | Integração | `pr` com GitHub, `local` sem GitHub | `pr` \| `local` (branch e merge no computador) |
 | `GP-12` | Perfil do usuário | `nao_desenvolvedor` | `nao_desenvolvedor` \| `desenvolvedor` |
-| `GP-13` | Merge sem perguntar | `desligado` | `desligado` \| `ligado` só a pedido da pessoa, com escopo |
+| `GP-13` | Aposentado na 5.1 (era o merge sem perguntar) | — | ID reservado. O merge sempre pergunta |
 
 - Toda entrega usa branch separada, no LITE e no FULL, inclusive para `.memory/`. No FULL com `GP-01 = Sprint`, as tarefas ficam na branch da Sprint até o teste do conjunto. Com `Task`, cada tarefa abre seu PR. Se faltar acesso para enviar ou abrir o PR, pare e explique, sem cair em commit na principal.
-- `GP-06` nunca cobre merge, envio para a principal, push forçado, deploy, tag ou release. Para `GP-13`, registre em `DECISIONS.md` o pedido, repositório, destino, entregas cobertas e validade. Sem escopo claro, se revogado, vencido ou proibido localmente, mantenha desligado. [Limites e confirmação](revisao-e-integracao.md).
+- `GP-06` nunca cobre merge, envio para a principal, push forçado, deploy, tag ou release. O merge segue a [revisão e integração](revisao-e-integracao.md).
 - `GP-12` controla a participação da pessoa. O perfil operacional controla o risco. Nenhum dispensa o teste independente. Com `GP-02 = nao`, siga [sem auxiliares](revisao-e-integracao.md).
 
 - No LITE, resuma os parâmetros aprovados em `.memory/00_INDEX.md`. Preserve os três arquivos habituais.

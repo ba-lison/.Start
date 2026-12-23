@@ -49,7 +49,7 @@ Na entrega da mudança:
 - Se o teste reprova, um terceiro agente corrige no mesmo PR e um quarto testa de novo, até aprovar ou acabar o limite combinado.
 - Com o parecer aprovado, o agente explica o resultado em linguagem simples e pergunta se pode fazer o merge.
 
-O agente ainda para e pergunta antes de gastar dinheiro, mexer com senha ou segurança, apagar algo seu fora do combinado, publicar para clientes, instalar algo não combinado ou mudar o pedido. Se as rodadas acabam sem aprovação, ele para e explica o que falhou, o que foi tentado e o que ficou guardado. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele é escrito antes da solução e precisa falhar primeiro. O nome disso é TDD.
+O agente ainda para e pergunta antes de gastar dinheiro, mexer com senha ou segurança, apagar, mover ou substituir algo que já era seu, publicar para clientes, instalar algo não combinado ou mudar o pedido. Se as rodadas acabam sem aprovação, ele para e explica o que falhou, o que foi tentado e o que ficou guardado. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele é escrito antes da solução e precisa falhar primeiro. O nome disso é TDD.
 
 No <code>FULL</code>, o padrão é um PR por Sprint (um bloco curto de trabalho), ou um por tarefa, conforme o combinado.
 
@@ -123,18 +123,18 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
    > **Se der problema:** dá para desfazer o merge e voltar à versão anterior.<br>
    > **Posso fazer o merge?**
 
-### Fluxo de entrada
+### Fluxo de uma entrega
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
-  <img alt="Diagrama de cinco passos em sequência: diagnóstico só de leitura, escolha do trilho LITE ou FULL, prova, revisão por outro agente e explicação em linguagem comum. As condições de LITE, FULL e rodadas estão na lista abaixo." src="assets/readme/fluxo-claro.png" width="100%">
+  <img alt="Diagrama de cinco passos em sequência: conversa inicial, branch e PR, teste por outro agente, correção por um agente novo quando o teste reprova, com seta de volta ao teste, e a pergunta “Posso fazer o merge?”. Abaixo, LITE e FULL vão por branch e PR, e as rodadas são escolhidas pela pessoa, com sugestão de 3. O mesmo conteúdo está na lista abaixo." src="assets/readme/fluxo-claro.png" width="100%">
 </picture>
 
-1. **Diagnóstico:** só leitura, antes de mudar algo.
-2. **Trilho:** LITE ou FULL, conforme o risco.
-3. **Prova:** teste, conferência ou tela.
-4. **Teste:** outro agente, em sessão limpa, com parecer no PR.
-5. **Explicação:** em linguagem comum.
+1. **Conversa inicial:** o pedido, como testar, as rodadas e os ajudantes.
+2. **Branch e PR:** o trabalho fica fora da versão principal.
+3. **Teste:** outro agente testa de verdade e escreve o parecer.
+4. **Correção:** se reprovou, um agente novo corrige e outro testa de novo.
+5. **Merge:** com o parecer aprovado, o agente pergunta "Posso fazer o merge?".
 
 - **LITE e FULL:** toda mudança vai por branch separada e PR. Sem GitHub, a branch fica no computador. O merge só acontece com o seu sim.
 - **FULL:** um PR por Sprint curta (padrão) ou por tarefa.
@@ -152,7 +152,7 @@ Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente s
 - [Guardrails e decisões](https://github.com/ba-lison/.Start/blob/main/skills/start/references/guardrails-e-decisoes.md)
 - [Etapas do trilho FULL](https://github.com/ba-lison/.Start/blob/main/skills/start/references/fases-full.md)
 - [Revisão e integração](https://github.com/ba-lison/.Start/blob/main/skills/start/references/revisao-e-integracao.md)
-- [Exemplo de memória FULL preenchida](https://github.com/ba-lison/.Start/blob/main/docs/exemplos/full-sdd/README.md)
+- [Exemplo histórico de memória FULL (formato antigo, só como referência)](https://github.com/ba-lison/.Start/blob/main/docs/exemplos/full-sdd/README.md)
 - [Biblioteca de pesquisas](https://github.com/ba-lison/.Start/blob/main/docs/pesquisas/README.md)
 
 Os materiais de pesquisa mantêm as fontes consultadas para fundamentar as regras. Problemas e sugestões são registrados nas issues do repositório: https://github.com/ba-lison/.Start/issues.
@@ -161,7 +161,7 @@ Os materiais de pesquisa mantêm as fontes consultadas para fundamentar as regra
 
 **É preciso saber programar?** Não. A pessoa descreve o que espera ver e experimenta o resultado.
 
-**É preciso ter GitHub?** Não. Sem ele, o mesmo fluxo roda no computador: a mudança fica numa branch, o parecer fica no registro de passagem e o merge acontece com o seu sim. Com GitHub, não é preciso token, segunda conta nem configuração. Com uma conta só, o parecer fica como comentário no PR, porque o GitHub não deixa ninguém aprovar o próprio PR. Em repositório público, o agente pode oferecer a regra que obriga PR na versão principal. Lá ela é gratuita e só entra com o seu sim.
+**É preciso ter GitHub?** Não. Sem ele, o mesmo fluxo roda no computador: a mudança fica numa branch, o parecer fica no registro de passagem e o merge acontece com o seu sim. Com GitHub, o agente usa o acesso ao GitHub que já funciona no seu computador, sem token manual, segunda conta nem configuração. Projeto só no computador não depende disso. Com uma conta só, o parecer fica como comentário no PR, porque o GitHub não deixa ninguém aprovar o próprio PR. Em repositório público, o agente pode oferecer a regra que obriga PR na versão principal. Lá ela é gratuita e só entra com o seu sim.
 
 **E se eu não quiser que o agente abra outros agentes?** Ele passa uma frase curta, como “/start revise o PR 12”, para você colar numa conversa nova. Depois é só voltar à conversa principal. Sem teste por outro agente, a entrega não entra.
 
