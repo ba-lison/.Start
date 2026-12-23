@@ -127,7 +127,7 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
-  <img alt="Diagrama do fluxo: conversa inicial, branch e PR, teste por outro agente e merge, que só acontece com parecer aprovado. Se o teste reprova, um agente novo corrige e a versão volta ao teste. A lista abaixo repete o conteúdo." src="assets/readme/fluxo-claro.png" width="100%">
+  <img alt="Diagrama do fluxo: conversa inicial, branch e PR, teste por outro agente e merge, que só acontece com parecer aprovado. Se o teste reprova, um agente novo corrige e a versão volta ao teste." src="assets/readme/fluxo-claro.png" width="100%">
 </picture>
 
 1. **Conversa inicial:** o pedido, como testar, as rodadas, os ajudantes e o que vai ser enviado.

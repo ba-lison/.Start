@@ -16,7 +16,7 @@
      - `.memory/HANDOFF.md` (`templates/lite/HANDOFF_LITE.md`).
    - Configure a ponte agnóstica na raiz (`AGENTS.md` com bloco de `templates/core/AGENTS_BLOCK.md` + `CLAUDE.md` contendo `@AGENTS.md`, respeitando `GF-12`).
 3. **Execução no mesmo chat:**
-   - Escolha [TDD ou prova direta](guardrails-e-decisoes.md) e siga o [ciclo de entrega](revisao-e-integracao.md). Em texto de baixo risco, confira o conteúdo e rode a checagem simples aplicável.
+   - Escolha [TDD ou prova direta](guardrails-e-decisoes.md) e siga o [ciclo de entrega](revisao-e-integracao.md).
    - Mantenha pendências abertas no índice e provas, branch e PR no handoff. Siga GP-05.
 
 ### FULL com especificação
@@ -62,14 +62,14 @@
    - **Trilho `FULL`:** leia `.memory/00_INDEX.md`, `.memory/PROJECT_GUARDRAILS.md`, `.memory/PROJECT_CONTEXT.md`, `.memory/DECISIONS.md` (`ACTIVE`), o último `HANDOFF` citado, o arquivo da próxima unidade (`PRD` / `SDD` / `Task` / `Sprint`) e a fase correspondente em `references/fases-full.md`.
 2. **Conferência da Realidade no Git (`GF-01` — Sem Alterar Nada):**
    - Confira `git status --porcelain` e `git log -n 3 --oneline`.
-   - Há commits novos feitos por fora do último handoff ou mudanças não commitadas no workspace? Commits de quem corrigiu no ciclo, anotados no handoff, não contam. Se houver, relate em 2 linhas e pergunte como tratar antes de editar.
-   - Recupere o passo e o saldo de rodadas. Em `BLOCKED`, resolva primeiro a causa com o usuário. Se houver entrega aberta, [confira branch, versão, PR e último parecer](revisao-e-integracao.md) antes de avançar. Não repita envio ou merge.
+   - Há commits novos feitos por fora do último handoff ou mudanças não commitadas no workspace? Commits do ciclo anotados no handoff não contam. Se houver, relate em 2 linhas e pergunte como tratar antes de editar.
+   - Recupere o passo e o saldo de rodadas. Em `BLOCKED`, resolva primeiro a causa com o usuário. Se houver entrega aberta, [retome por ela](revisao-e-integracao.md) antes de avançar.
 3. **Aviso ou conversa inicial:**
    - Unidade já combinada: avise em até 5 linhas (unidade, escopo, fora de escopo, verificação) e siga.
    - Pedido novo: faça a conversa inicial curta do Passo 2 (resultado, como vai testar, envio, rodadas e ajudantes gravados) e aguarde o sim. Se o pedido diferir da unidade prevista, pergunte na mesma mensagem se ele vira a unidade de agora ou entra como pendência.
-   - Pedido "revise/teste o PR N" ou "a branch X": faça o papel de quem testa ([contrato de teste](contrato-subagente.md)), com a memória da branch. "Corrija o PR N" ou "a branch X": faça o papel de quem corrige, a partir do último parecer ou, se a construção parou antes do teste, do que o handoff registra como tentado. O sim da conversa inicial já cobre esses papéis; não pergunte de novo. Siga o [ciclo](revisao-e-integracao.md).
+   - Pedido "revise/teste/corrija o PR N" ou "a branch X": faça esse papel pelo [ciclo](revisao-e-integracao.md), com a memória da branch. O sim da conversa inicial já cobre; não pergunte de novo.
 4. **Execução + Fechamento Limpo (`GF-11`):**
-   - Execute o escopo combinado com prova proporcional (GF-04). Para LITE, siga o fechamento LITE acima. Para FULL, siga a [fase da unidade](fases-full.md). Entregue pelo [ciclo de entrega](revisao-e-integracao.md).
+   - Execute o escopo combinado com prova proporcional (GF-04). No FULL, siga a [fase da unidade](fases-full.md). Entregue pelo [ciclo de entrega](revisao-e-integracao.md).
    - Atualize decisões, índice e handoff. No FULL atualize também o índice de tarefas e, para mudança visível, o histórico de alterações. Preserve os contadores e as pendências. Não apague rascunhos sem autorização.
    - Faça um único commit local por unidade conforme GF-11 e GP-05. Não repita o fechamento descrito no trilho.
    - No trilho `FULL`, avise e siga para a próxima unidade na mesma conversa. Ao pausar ou terminar, entregue resumo curto + hash do `HEAD` + bloco de continuidade.

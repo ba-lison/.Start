@@ -55,7 +55,7 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo
 
 - Toda entrega usa branch separada, no LITE e no FULL, inclusive para `.memory/`. No FULL com `GP-01 = Sprint`, as tarefas ficam na branch da Sprint até o teste do conjunto. Com `Task`, cada tarefa abre seu PR. Se faltar acesso para enviar ou abrir o PR, pare e explique, sem cair em commit na principal.
 - `GP-06` nunca cobre merge, envio para a principal, push forçado, deploy, tag ou release. O merge segue a [revisão e integração](revisao-e-integracao.md).
-- `GP-12` controla a participação da pessoa. O perfil operacional controla o risco. Nenhum dispensa o teste independente. Com `GP-02 = nao`, siga [sem auxiliares](revisao-e-integracao.md).
+- `GP-12` controla a participação da pessoa. O perfil operacional controla o risco. Nenhum dispensa o teste independente.
 
 - No LITE, resuma os parâmetros aprovados em `.memory/00_INDEX.md`. Preserve os três arquivos habituais.
 - **No trilho `FULL`:** grave em `.memory/PROJECT_GUARDRAILS.md` (`templates/core/PROJECT_GUARDRAILS.md`) com `status: APPROVED` e consolide a aprovação numa entrada `DEC-xxx`.

@@ -25,7 +25,7 @@
 
 ## 4. Resumo para a pessoa (GP-12)
 
-Identifique a entrega, o PR e o destino sem termos técnicos. Antes do merge, sempre peça o sim.
+Identifique a entrega, o PR e o destino sem termos técnicos.
 
 ```text
 O QUE FOI FEITO

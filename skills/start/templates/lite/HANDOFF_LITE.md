@@ -12,7 +12,7 @@
 ## Verificação Comprovada
 - [critério, TDD ou prova direta, comando e resultado observado, limitações]
 - **Entrega:** [branch, base, destino, PR #n ou local, commit aprovado]
-- **Parecer:** [rodada n/GP-04, quem testou, força do teste, versão e principal testadas e resultado. Sem GitHub, o parecer inteiro aqui]
+- **Parecer:** [rodada n/GP-04 · teste k, quem testou, força do teste, versão e principal testadas e resultado. Sem GitHub, o parecer inteiro aqui]
 
 ## Decisões Desta Sessão
 - `[nenhuma | DEC-xxx: resumo em 1 linha]`
