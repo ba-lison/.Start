@@ -23,7 +23,7 @@ Ao fechar cada unidade, avise e siga. Os pedidos de sim são os do [ciclo de ent
      - **`SIMPLE`**: projeto pessoal, interno leve ou local (testes proporcionais + pacote/hash na entrega);
      - **`STANDARD`**: produto compartilhado/publicado (CI, code review, homologação e checagem de segurança);
      - **`CRITICAL`**: produção sensível, financeiro ou alto impacto (aprovações segregadas, migração reversível, smoke test e rollback ensaiado).
-2. Registre perfil operacional em `.memory/PROJECT_CONTEXT.md` e decisões em `.memory/DECISIONS.md`. GP-12 trata da participação do usuário e independe desse perfil.
+2. Registre perfil operacional em `.memory/PROJECT_CONTEXT.md` e decisões em `.memory/DECISIONS.md`.
 3. Confira base, regras da principal, verificações automáticas e efeitos de publicar ou integrar. O planejamento entra na branch da primeira entrega.
 
 ---
@@ -60,7 +60,7 @@ Ao fechar cada unidade, avise e siga. Os pedidos de sim são os do [ciclo de ent
    - Crie ao menos 1 Sprint verificável em `.memory/SPRINTS/BUILDxxx_Syy.md` (`templates/full/SPRINT.md`), encerrada por `BUILDxxx_Syy_CLOSE`.
    - Quebre a Sprint em `.memory/TASKS/BUILDxxx_Syy_Tzz.md` com objetivos verificáveis, arquivos, requisito, critério, trecho do SDD e prova prevista (TDD ou direta). Confirme que cada critério tem tarefa e prova, e que cada tarefa atende a um requisito ou decisão.
    - Liste todas as unidades em `.memory/TASKS/INDEX.md` (`templates/full/TASK_INDEX.md`).
-4. Avise o plano em linguagem comum (resultado, limites e riscos). Peça o sim só se o plano mudar o combinado, gastar dinheiro ou instalar dependência não combinada. Feche a unidade com handoff + commit e siga para `BUILDxxx_S01_T01`.
+4. Avise o plano em linguagem comum (resultado, limites e riscos). Peça o sim só nos casos de GF-07. Feche a unidade com handoff + commit e siga para `BUILDxxx_S01_T01`.
 
 ---
 

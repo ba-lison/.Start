@@ -7,7 +7,7 @@
 ## 1. `MODO NOVO` — Projeto Começando do Zero
 
 ### Fluxo no Trilho `LITE` (Rápido / Ponytail)
-1. **Conversa inicial (Passo 2 do `SKILL.md`).** Pergunte só o que falta sobre resultado, restrições, rodadas, ajudantes e revisão (GP-12). Proponha o ambiente se necessário. Combine critérios, provas e prioridades, se houver conflito. Aguarde o sim.
+1. **Conversa inicial (Passo 2 do `SKILL.md`).** Proponha o ambiente se necessário e combine critérios, provas e prioridades, se houver conflito.
 2. **Preparação após o sim:**
    - Se não houver Git: inicialize `git init` e crie a branch da entrega como no [ciclo](revisao-e-integracao.md). Criar repositório no GitHub só se a pessoa pedir.
    - Na branch, garanta `.gitignore` protegendo `.env*`, `_backup_original/`, `.memory/_rascunho/` e dependências pesadas e crie apenas os **3 arquivos enxutos**:
@@ -41,8 +41,7 @@
    - CI/CD existente (`.github/workflows/`, etc.);
    - Estado do Git (branch, `HEAD`, arquivos sujos não commitados, últimos 5 commits, tags);
    - Documentação existente (`README.md`, `docs/`, ADRs) — **nunca mova nem copie docs existentes para `.memory/`**, apenas aponte o caminho;
-   - Instruções existentes de agentes (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `GEMINI.md`) e eventuais conflitos;
-   - Segredos aparentes pelo nome (`.env*`, `*.pem`, `*.key`, `credentials*` — **sem ler conteúdo**), verificando via `git ls-files` se algum vazou no índice do Git;
+   - Instruções de agentes e segredos rastreados, como no Passo 0 (**sem ler conteúdo**), e eventuais conflitos;
    - Decisões técnicas já visíveis no código (linguagem, framework, banco, arquitetura);
    - **Sinergia opcional com outras skills:** se existir `graphify-out/GRAPH_REPORT.md` no projeto (ou se o repositório for médio/grande e a skill `graphify` estiver disponível), consulte o grafo arquitetural (`--no-viz`) para poupar leitura bruta; durante a implementação de código, se a skill `ponytail` estiver instalada, mantenha a disciplina de menor mudança completa ativa.
 2. **Conversa inicial:** use o bloco do Passo 2 do `SKILL.md`. Em ENCONTREI, traga stack, comandos, Git, documentos e alertas. Inclua só as dúvidas reais de escopo (D-12). **Aguarde o sim antes de criar `.memory/` ou tocar em `AGENTS.md`/`CLAUDE.md`.**

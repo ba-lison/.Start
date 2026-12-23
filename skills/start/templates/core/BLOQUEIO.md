@@ -14,7 +14,7 @@
 1. **Rodada 1:** [quem construiu e quem testou] → [hipótese] → [resultado do parecer e o que falhou]
 
 ## Estado Preservado no Repositório
-- **Branch, PR e commits:** [lista]
+- **Branch, PR e commits:** [lista, dizendo quais estão só no computador]
 - **Nada foi revertido à força (`git reset` não executado).**
 
 ## Explicação para a pessoa e opções

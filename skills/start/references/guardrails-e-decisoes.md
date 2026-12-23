@@ -6,7 +6,7 @@
 
 ## 1. Decisões de Escopo e Implementação (`GF-06`)
 
-O usuário define o escopo. O agente escolhe a implementação e respeita as decisões registradas. Os IDs históricos D-02, D-03, D-04 e D-08 permanecem nos registros antigos. Escolhas técnicas comuns seguem GF-06. Peça decisão humana nestes casos:
+O usuário define o escopo. O agente escolhe a implementação e respeita as decisões registradas. Os IDs históricos D-02, D-03, D-04 e D-08 permanecem nos registros antigos. Peça decisão humana nestes casos:
 - **`D-01`** Mudança de escopo, requisitos ou prioridades que não possa ser inferida do pedido;
 - **`D-05`** Segurança, autenticação, permissões, privacidade ou tratamento de dados sensíveis;
 - **`D-06`** Custo financeiro, chamada externa paga ou ação irreversível;
@@ -17,7 +17,7 @@ O usuário define o escopo. O agente escolhe a implementação e respeita as dec
 - **`D-12`** Escopo deduzido de código legado que o pedido não esclarece.
 
 ### Quando NÃO Perguntar
-Decida e execute as escolhas técnicas necessárias dentro do escopo autorizado, sem pedir aprovação para cada alternativa. Avise em uma linha o que fez. Respeite os limites de segurança, ações externas, custos e preservação.
+Escolhas técnicas dentro do escopo (GF-06): decida, execute e avise em uma linha, dentro dos limites de GF-02, GF-03 e GF-07.
 
 ### Formato Padrão de Pergunta e Registro Imediato (`DEC-xxx`)
 ```text
@@ -53,7 +53,7 @@ Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo
 | `GP-12` | Perfil do usuário | `nao_desenvolvedor` | `nao_desenvolvedor` \| `desenvolvedor` |
 | `GP-13` | Aposentado na 5.1 (era o merge sem perguntar) | — | ID reservado. O merge sempre pergunta |
 
-- Toda entrega usa branch separada, no LITE e no FULL, inclusive para `.memory/`. No FULL com `GP-01 = Sprint`, as tarefas ficam na branch da Sprint até o teste do conjunto. Com `Task`, cada tarefa abre seu PR. Se faltar acesso para enviar ou abrir o PR, pare e explique, sem cair em commit na principal.
+- Toda entrega usa branch separada, inclusive para `.memory/` ([fases do FULL](fases-full.md) para GP-01). Se faltar acesso para enviar ou abrir o PR, pare e explique, sem cair em commit na principal.
 - `GP-06` nunca cobre merge, envio para a principal, push forçado, deploy, tag ou release. O merge segue a [revisão e integração](revisao-e-integracao.md).
 - `GP-12` controla a participação da pessoa. O perfil operacional controla o risco. Nenhum dispensa o teste independente.
 
