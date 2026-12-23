@@ -40,17 +40,20 @@ A pessoa decide o que o produto faz. O agente cuida das escolhas técnicas e mos
 
 O combinado fica na pasta <code>.memory/</code> do projeto. Antes de continuar, o agente lê essa memória e confere o estado dos arquivos. Trabalho pequeno e de baixo risco segue o trilho <code>LITE</code>. Produto com várias partes ou de risco maior segue o trilho <code>FULL</code>, dividido em etapas.
 
-Na revisão e na entrega da mudança:
+Na primeira conversa, você combina o que será feito, quantas rodadas de correção cabem (a sugestão é 3) e se o agente pode abrir outros agentes sozinho. Esse sim vale para criar uma branch (uma linha separada de trabalho), editar os arquivos combinados, salvar, enviar a branch, abrir o PR (o pedido para juntar a mudança à versão principal) e comentar e corrigir nele. Depois disso, o normal é um único pedido, o do merge, que junta a mudança à versão principal.
 
-- O agente que executou não revisa. Outro agente, em uma conversa nova e sem o histórico da execução, recebe a mudança, os critérios e as provas. Se os dois usam o mesmo modelo de IA, o resumo registra que a revisão é mais fraca. Sem revisor independente, a entrega para.
-- Por padrão, o agente informa o que fez, como conferiu, o que o revisor apontou e o que fazer em caso de problema, e pede aprovação para juntar. No trabalho pequeno salvo direto na versão principal, o resumo é entregue depois.
-- A opção de juntar sem novo pedido (<code>GP-13</code>) vem desligada. Quando a pessoa a autoriza, indicando para quais entregas vale, o agente aceita o pedido para juntar a mudança (PR) e envia o resumo em seguida.
+Na entrega da mudança:
 
-Cada objetivo tem no máximo três tentativas com verificação. Se o mesmo erro volta sem uma hipótese nova, o agente para antes. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele é escrito antes da solução e precisa falhar primeiro. O nome disso é TDD.
+- O agente trabalha numa branch separada e abre um PR, no <code>LITE</code> e no <code>FULL</code>. Nada vai direto para a versão principal.
+- Outro agente, numa conversa nova e sem o histórico, testa de verdade e escreve o parecer no PR: a versão testada, os passos, o esperado, o que apareceu e o resultado. Se os dois usam o mesmo modelo de IA, o parecer registra que o teste é mais fraco.
+- Se o teste reprova, um terceiro agente corrige no mesmo PR e um quarto testa de novo, até aprovar ou acabar o limite combinado.
+- Com o parecer aprovado, o agente explica o resultado em linguagem simples e pergunta se pode fazer o merge.
 
-No <code>FULL</code> com GitHub, o agente recomenda um PR por Sprint (um bloco curto de trabalho). A entrega também pode ser por tarefa, conforme o combinado. No <code>LITE</code>, a mudança revisada vai direto para a versão principal quando o projeto permite.
+O agente ainda para e pergunta antes de gastar dinheiro, mexer com senha ou segurança, apagar algo seu fora do combinado, publicar para clientes, instalar algo não combinado ou mudar o pedido. Se as rodadas acabam sem aprovação, ele para e explica o que falhou, o que foi tentado e o que ficou guardado. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele é escrito antes da solução e precisa falhar primeiro. O nome disso é TDD.
 
-No perfil padrão, a pessoa decide pelo resultado. No perfil de desenvolvedor, o agente entrega também a diferença de código e os testes. A revisão independente vale nos dois perfis.
+No <code>FULL</code>, o padrão é um PR por Sprint (um bloco curto de trabalho), ou um por tarefa, conforme o combinado.
+
+No perfil padrão, a pessoa decide pelo resultado. No perfil de desenvolvedor, o agente entrega também a diferença de código e os testes. O teste por outro agente vale nos dois perfis.
 
 ## Começar a usar
 
@@ -63,7 +66,7 @@ No perfil padrão, a pessoa decide pelo resultado. No perfil de desenvolvedor, o
 
    > Quero um programa que some as medidas que eu digitar. Com 1.200 mm e 800 mm, tem que mostrar 2,00 m.
 
-Antes de criar ou alterar arquivos, o agente lê o que existe, recomenda um trilho e aguarda confirmação.
+Antes de criar ou alterar arquivos, o agente lê o que existe, recomenda um trilho, combina o pedido, as rodadas e os ajudantes e aguarda o seu sim.
 
 ### Outras formas de instalar
 
@@ -71,7 +74,7 @@ Também é possível copiar a pasta <code>skills/start</code> para o diretório 
 
 ### Projetos que já existem
 
-Sem digitar o comando, também é possível pedir ao agente para iniciar ou continuar um projeto com a skill. Ao adotar um código existente, o agente inspeciona o código, as instruções e o estado do Git. Ao continuar, confere o repositório e o último registro de passagem. Vindo da v4, mostra lado a lado as regras que mudam e só migra com aprovação.
+Sem digitar o comando, também é possível pedir ao agente para iniciar ou continuar um projeto com a skill. Ao adotar um código existente, o agente inspeciona o código, as instruções e o estado do Git. Ao continuar, confere o repositório e o último registro de passagem. Vindo da v4, mostra lado a lado as regras que mudam e só migra com aprovação. Vindo da 5.0, mostra em poucas linhas o que muda e pede um sim.
 
 O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnica contra alterações: permissões e proteções continuam dependendo do ambiente usado.
 
@@ -86,7 +89,7 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
 
 ### Como uma entrega termina
 
-1. **O resultado é combinado**, por exemplo: “ao somar 1.200 mm e 800 mm, mostrar 2,00 m”.
+1. **O resultado é combinado**, por exemplo: “ao clicar em Detalhes, abrir a página do item”.
 2. **O agente constrói e comprova.** A prova muda com o tipo de mudança:
 
    | Tipo de mudança | Como é comprovada |
@@ -95,23 +98,30 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
    | Texto, documentação ou aparência | Conferência contra o combinado, exemplos executados ou a tela. |
    | Integração com programa de CAD | Aplicativo, versão, desenho de referência, ação e resultado observado. |
 
-3. **Outro agente revisa** e classifica cada achado conforme o quanto a pessoa percebe:
+3. **Outro agente testa e escreve o parecer no PR.** Cada achado é classificado conforme o quanto a pessoa percebe:
 
    | Gravidade | Quando aparece | O que acontece |
    | --- | --- | --- |
-   | **Grave** | Em um segundo de uso. | Bloqueia a entrega. |
+   | **Grave** | Em um segundo de uso. | Reprova a entrega. |
    | **Médio** | Prestando atenção. | Fica anotado para depois. |
    | **Menor** | Só comparando lado a lado. | Fica anotado para depois. |
 
-   Um achado médio ou menor também bloqueia quando descumpre o que foi combinado ou cria risco.
+   Um achado médio ou menor também reprova quando descumpre o que foi combinado ou cria risco. Exemplo ilustrativo de parecer reprovado:
 
-4. **A pessoa recebe a explicação.** Exemplo ilustrativo, tirado da [simulação em papel](https://github.com/ba-lison/.Start/blob/main/docs/pesquisas/05-revisao-v5/SIMULACAO-START-V5.md):
+   > **Passos:** abrir a lista e clicar em Detalhes no item 12.<br>
+   > **Esperado:** a página do item 12.<br>
+   > **Observado:** a página do item 1.<br>
+   > **Resultado:** REPROVADO.
 
-   > **O que foi feito:** a soma agora aparece em metros.<br>
-   > **Como conferi:** somei 1.200 mm e 800 mm e a tela mostrou 2,00 m.<br>
-   > **O revisor achou:** um detalhe menor de espaçamento, guardado para depois.<br>
-   > **Se der problema:** podemos voltar à versão anterior sem alterar os desenhos.<br>
-   > **Posso juntar?**
+   Um agente novo corrige no mesmo PR, e outro testa a versão nova.
+
+4. **A pessoa recebe a explicação.** Exemplo ilustrativo, depois do parecer aprovado:
+
+   > **O que foi feito:** o botão Detalhes agora abre a página do item.<br>
+   > **Como foi testado:** outro agente clicou em Detalhes no item 12 e a página do item 12 abriu.<br>
+   > **O que ficou para depois:** um detalhe menor de espaçamento no título.<br>
+   > **Se der problema:** dá para desfazer o merge e voltar à versão anterior.<br>
+   > **Posso fazer o merge?**
 
 ### Fluxo de entrada
 
@@ -123,12 +133,12 @@ O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnic
 1. **Diagnóstico:** só leitura, antes de mudar algo.
 2. **Trilho:** LITE ou FULL, conforme o risco.
 3. **Prova:** teste, conferência ou tela.
-4. **Revisão:** outro agente, em sessão limpa.
+4. **Teste:** outro agente, em sessão limpa, com parecer no PR.
 5. **Explicação:** em linguagem comum.
 
-- **LITE:** salvar a mudança na versão principal, quando permitido.
-- **FULL:** com GitHub, o agente recomenda um PR por Sprint curta, mas a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, o padrão é uma branch separada e juntar a mudança no computador após aprovação; na entrega por tarefa direto na versão principal, cada tarefa é revisada antes de ser salva.
-- **Rodadas:** no máximo três por objetivo; depois o agente para e pergunta.
+- **LITE e FULL:** toda mudança vai por branch separada e PR. Sem GitHub, a branch fica no computador. O merge só acontece com o seu sim.
+- **FULL:** um PR por Sprint curta (padrão) ou por tarefa.
+- **Rodadas:** você escolhe no início (a sugestão é 3). Se acabarem sem aprovação, o agente para e explica.
 
 Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
 
@@ -151,9 +161,9 @@ Os materiais de pesquisa mantêm as fontes consultadas para fundamentar as regra
 
 **É preciso saber programar?** Não. A pessoa descreve o que espera ver e experimenta o resultado.
 
-**É preciso ter GitHub?** Não. Sem ele, o trabalho fica no próprio computador, em commits (pontos salvos no histórico) e branches (linhas separadas de trabalho). Envio, PR, publicação e instalação de dependências dependem de autorização.
+**É preciso ter GitHub?** Não. Sem ele, o mesmo fluxo roda no computador: a mudança fica numa branch, o parecer fica no registro de passagem e o merge acontece com o seu sim. Com GitHub, não é preciso token, segunda conta nem configuração. Com uma conta só, o parecer fica como comentário no PR, porque o GitHub não deixa ninguém aprovar o próprio PR. Em repositório público, o agente pode oferecer a regra que obriga PR na versão principal. Lá ela é gratuita e só entra com o seu sim.
 
-**E se a ferramenta não abrir um segundo agente?** O agente entrega um texto para colar em uma conversa nova, e a resposta é trazida de volta. Sem revisão independente, a entrega não entra.
+**E se eu não quiser que o agente abra outros agentes?** Ele passa uma frase curta, como “/start revise o PR 12”, para você colar numa conversa nova. Depois é só voltar à conversa principal. Sem teste por outro agente, a entrega não entra.
 
 **A v5 foi usada em um projeto real?** Não há uso registrado. Antes da publicação, ela passou por [revisão por leitura e simulação em papel](https://github.com/ba-lison/.Start/tree/main/docs/pesquisas/05-revisao-v5). A revisão por agente tem limites, e o resultado ainda precisa ser experimentado.
 

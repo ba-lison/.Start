@@ -25,17 +25,17 @@
 
 ## 4. Resumo para a pessoa (GP-12)
 
-Identifique a entrega e o destino sem termos técnicos. Antes de um merge manual, peça o sim. Após commit direto na principal ou merge automático autorizado, envie o bloco com o resultado confirmado no lugar da pergunta.
+Identifique a entrega, o PR e o destino sem termos técnicos. Antes do merge, peça o sim. Só com GP-13 ligado a pedido da pessoa, envie o bloco depois, com o resultado no lugar da pergunta.
 
 ```text
 O QUE FOI FEITO
 [O que mudou para você.]
-COMO CONFERI
-[Exemplo que testei, resultado e limite da prova.]
-O REVISOR ACHOU
-[Grave, médio ou menor, onde olhar, efeito e o que ficou para depois. Se nada, diga isso. Indique revisão mais fraca se usou o mesmo modelo.]
-A revisão por agente tem limites. Experimentar o produto continua valendo.
+COMO FOI TESTADO
+[O que outro agente testou, o que viu e o limite da prova. Indique teste mais fraco se usou o mesmo modelo.]
+O QUE FICOU PARA DEPOIS
+[Achados médios ou menores, onde olhar e efeito. Se nada, diga isso.]
+O teste por agente tem limites. Experimentar o produto continua valendo.
 SE DER PROBLEMA
 [O que você vai notar e como podemos voltar atrás.]
-Posso juntar?
+Posso fazer o merge?
 ```

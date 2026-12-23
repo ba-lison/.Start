@@ -1,19 +1,21 @@
-# Como usar o `.Start` (v5.0.0)
+# Como usar o `.Start` (v5.1.0)
 
-> Versão atual: `5.0.0` (skill agnóstica em `skills/start/`). As versões anteriores estão nas tags Git `v4.0.0` (skill) e `v3.0.0` (pasta `.start/`).
+> Versão atual: `5.1.0` (skill agnóstica em `skills/start/`). As versões anteriores estão nas tags Git `v5.0.0`, `v4.0.0` (skill) e `v3.0.0` (pasta `.start/`).
 
-## O que mudou na v5.0 para quem usa
+## Como uma entrega acontece na v5.1
 
 A v5 é feita para quem não tem experiência em programação. Você diz o resultado que espera; o agente cuida das escolhas técnicas.
 
-- **Perfil.** No primeiro contato, o agente pergunta se você também quer revisar o código (a revisão por outro agente acontece sempre). O padrão é não desenvolvedor: ninguém pede que você leia código. No perfil desenvolvedor, você recebe também a diferença e os testes.
-- **Quem executa não revisa.** Outro agente, em sessão limpa, confere cada entrega. Se a ferramenta não abrir outra sessão, o agente entrega um texto para você colar em uma conversa nova. Sem revisor independente, a entrega para.
-- **Explicação antes de juntar.** Por padrão, o agente conta o que foi feito, como conferiu, o que o revisor achou e o que fazer se der problema, e pede o seu sim. No commit direto, o resumo chega depois, com o resultado. O merge automático de PR vem desligado; se você o autorizar antes, com escopo definido (`GP-13`), o agente junta o PR sem novo pedido e envia o resumo logo depois.
+- **Uma conversa inicial.** O agente combina o que será feito e como vai testar, quantas rodadas de correção cabem (sugere 3, aceita qualquer número a partir de 1) e se pode abrir outros agentes sozinho. Pergunta também se você quer ver o código. O padrão é não desenvolvedor: ninguém pede que você leia código.
+- **Branch e PR sempre.** No `LITE` e no `FULL`, o agente trabalha numa branch separada e abre um PR. Nada vai direto para a versão principal, nem a memória `.memory/`. Sem GitHub, o mesmo fluxo roda numa branch no computador.
+- **Quem executa não confere.** Outro agente, em sessão limpa, testa de verdade sem mudar o código e escreve o parecer no PR, com versão, passos, esperado, observado e o resultado (`APROVADO`, `REPROVADO` ou `INCOMPLETO`). Com uma conta só no GitHub, o parecer fica como comentário, porque o GitHub não deixa aprovar o próprio PR.
+- **Reprovou.** Um agente novo corrige no mesmo PR e outro novo testa, até aprovar ou acabar o limite. Acabou o limite: o agente para e explica o que falhou, o que foi tentado e o que ficou guardado, com opções.
+- **Sem agentes auxiliares.** Se você preferir, o agente passa uma frase curta, como "/start revise o PR 12", para você colar numa conversa nova.
+- **Um pedido no fim.** Com o parecer aprovado, o agente explica o resultado e pergunta "Posso fazer o merge?". Ele ainda para antes de gastar dinheiro, mexer com senha ou segurança, apagar algo seu fora do combinado, publicar para clientes, instalar algo não combinado ou mudar o pedido. O merge sem perguntar (`GP-13`) vem desligado.
 - **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD) quando há execução confiável do teste. Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
-- **Entrega por trilho.** No `LITE`, commit direto na versão principal quando permitido. No `FULL` com GitHub, o agente recomenda um pedido de integração (PR) por Sprint curta, e a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, o padrão é uma branch separada até a revisão, com merge local após o seu sim; se a entrega for por tarefa direto na versão principal, cada tarefa é revisada antes do commit e o resumo chega depois.
-- **Gravidade dos achados.** Grave (percebe em um segundo de uso) bloqueia. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado ou criem risco. São no máximo três rodadas por objetivo.
+- **Gravidade dos achados.** Grave (percebe em um segundo de uso) reprova. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado ou criem risco.
 
-Vindo da v4: ao abrir o projeto, o agente entra no modo `MIGRAR`, mostra as regras lado a lado e só grava depois da sua aprovação.
+Vindo da 5.0: na primeira conversa, o agente mostra o que muda e pede um sim antes de atualizar as regras, sem perder decisões. Vindo da v4: o agente entra no modo `MIGRAR`, mostra as regras lado a lado e só grava depois da sua aprovação.
 
 ---
 
@@ -55,7 +57,7 @@ O agente faz um diagnóstico **100% somente-leitura** antes de tocar em qualquer
 
 | Cenário encontrado | Modo | O que o agente faz |
 | :--- | :--- | :--- |
-| Pasta limpa | **`NOVO`** | Recomenda `LITE` ou `FULL`, pergunta se você quer revisar o código, confirma as regras em 1 bloco e cria `.memory/` + `AGENTS.md` |
+| Pasta limpa | **`NOVO`** | Recomenda `LITE` ou `FULL`, combina tudo numa conversa e cria `.memory/` + `AGENTS.md` na branch da primeira entrega |
 | Código existente sem `.memory/` | **`ADOTAR`** | Diagnostica stack, comandos reais, Git e riscos sem mexer no código existente |
 | `.memory/` já ativa | **`CONTINUAR`** | Confere `git status`/`HEAD` contra o último handoff, retoma revisão ou PR pendente e anuncia a próxima entrega |
 | Projeto antigo (v4, `.start/` v3 ou `docs/` v2) | **`MIGRAR`** | Mostra as diferenças, pede aprovação e migra sem apagar arquivos (cópias do formato antigo ficam preservadas) |
