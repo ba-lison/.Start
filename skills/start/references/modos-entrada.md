@@ -13,7 +13,7 @@
    - Configure a ponte agnóstica na raiz (`AGENTS.md` com bloco de `templates/core/AGENTS_BLOCK.md` + `CLAUDE.md` contendo `@AGENTS.md`, respeitando `GF-12`).
 3. **Execução no mesmo chat:**
    - Escolha [TDD ou prova direta](guardrails-e-decisoes.md) e siga o [ciclo de entrega](revisao-e-integracao.md).
-   - Mantenha pendências abertas no índice e provas, branch e PR no handoff. Siga GP-05.
+   - Mantenha pendências abertas no índice e provas, branch e PR no handoff.
 
 ### FULL com especificação
 1. **Unidade `ONBOARDING` (1 Bloco de Guardrails + Fase 01):**
@@ -67,7 +67,7 @@
 4. **Execução + Fechamento Limpo (`GF-11`):**
    - Execute o escopo combinado com prova proporcional (GF-04). No FULL, siga a [fase da unidade](fases-full.md). Entregue pelo [ciclo de entrega](revisao-e-integracao.md).
    - Atualize decisões, índice e handoff. No FULL atualize também o índice de tarefas e, para mudança visível, o histórico de alterações. Preserve os contadores e as pendências. Não apague rascunhos sem autorização.
-   - Faça um único commit local por unidade conforme GF-11 e GP-05. Não repita o fechamento descrito no trilho.
+   - Faça um commit por unidade (GF-11), sem repetir o fechamento do trilho.
    - No trilho `FULL`, avise e siga para a próxima unidade na mesma conversa. Ao pausar ou terminar, entregue resumo curto + hash do `HEAD` + bloco de continuidade.
    - **Se o contexto compactar ou bater o limite `GP-10` no meio da tarefa:** avise o usuário, salve handoff com status `PAUSED` anotando o passo exato, as rodadas usadas e a prova. Com a prova passando, faça o commit `wip(<escopo>): pausa segura [UNIDADE]` conforme GP-05; sem ela, anote no handoff os arquivos sem commit. Então **PARE**.
 

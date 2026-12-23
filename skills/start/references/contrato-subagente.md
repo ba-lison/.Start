@@ -6,7 +6,7 @@
 
 ## 1. Regras do Orquestrador (Você)
 
-1. **Quando delegar:** apenas subtarefas independentes, bem delimitadas e verificáveis, ou leitura pesada de código. Delegar é opcional, exceto os papéis de teste e correção do [ciclo de entrega](revisao-e-integracao.md), que sempre vão para um agente novo.
+1. **Quando delegar:** apenas subtarefas independentes, bem delimitadas e verificáveis, ou leitura pesada de código. Edição trivial dispensa auxiliar construtor, mas não o teste independente. Delegar é opcional, exceto os papéis de teste e correção do [ciclo de entrega](revisao-e-integracao.md), que sempre vão para um agente novo.
 2. **Escolha da pessoa:** com `GP-02 = nao`, não use subagentes e siga [sem auxiliares](revisao-e-integracao.md).
 3. **Isolamento de escrita em paralelo:** dois subagentes rodando em paralelo **NUNCA** podem receber o mesmo arquivo em `ARQUIVOS PERMITIDOS`.
 4. **Prova (GF-04):** confirme comandos, resultados e versão entregue. Só faça commit com a prova passando. Quem constrói pode testar. O teste da entrega cabe a outro agente (GF-14).
@@ -38,7 +38,7 @@ VERIFICAÇÃO: <comando exato de teste/build/lint>
 CRITÉRIO DE SUCESSO: <condição objetiva de pronto>
 DETALHE: .memory/_rascunho/<UNIDADE>-sub<nn>.md
 
-RELATÓRIO (responda exatamente neste formato, máx. {MAX_CHARS_PADRAO_500} caracteres):
+RELATÓRIO (exatamente neste formato):
 STATUS: OK | PARCIAL | FALHOU | PAROU (risco)
 FEITO: <resumo objetivo em 1 linha>
 ARQUIVOS: <caminhos alterados | nenhum>

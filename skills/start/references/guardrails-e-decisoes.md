@@ -1,6 +1,6 @@
 # Guardrails, Decisões (`D-01`..`D-12`) e Formato `.memory/`
 
-> Ler quando: onboarding/aprovação de guardrails, dúvida se algo exige decisão do usuário, estouro de rodadas ou criação/edição de arquivos em `.memory/`.
+> Ler quando: aprovar guardrails, dúvida sobre decisão humana, limite de rodadas ou escrita em `.memory/`.
 
 ---
 
@@ -35,7 +35,7 @@ Recomendo: A, porque [motivo em 1 linha].
 
 ## 2. Parâmetros GP-01 a GP-13
 
-Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo 2). Pergunte em linguagem simples só GP-02, GP-04 e GP-12. Os demais seguem o padrão, com a consequência em uma linha. Um sim aceita o bloco. GP-13 está aposentado.
+Em `NOVO`, `ADOTAR` ou `MIGRAR`, apresente os valores na conversa inicial (Passo 2). Pergunte em linguagem simples só GP-02, GP-04 e GP-12. Os demais seguem o padrão, com a consequência em uma linha. Um sim aceita o bloco.
 
 | ID | Parâmetro | Padrão Recomendado | Opções Válidas |
 | :--- | :--- | :--- | :--- |
