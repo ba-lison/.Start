@@ -1,7 +1,7 @@
 <!-- start:inicio v5.1.0 — bloco gerenciado pela skill start. Não edite os marcadores. -->
 ## Ciclo de Engenharia (`.Start` · `.memory/`)
 
-Este repositório opera com memória determinística em `.memory/` (skill `start`). Regras válidas para qualquer agente de IA (**Claude Code, Codex, Cursor, Antigravity, OpenCode**):
+Este repositório opera com memória determinística em `.memory/` (skill `start`). Regras válidas para qualquer agente de IA:
 
 1. **Ao abrir qualquer chat (antes de editar código):** leia `.memory/00_INDEX.md`, confira o estado real do Git (`git status --porcelain` e `git log -n 3 --oneline`) e siga a skill `start` (modo `CONTINUAR`). O estado real do repositório vence qualquer handoff antigo.
 2. **Decisões (GF-06):** o usuário define escopo. O agente escolhe a solução técnica dentro dele. Respeite decisões explícitas. Consulte o usuário nos casos previstos pela skill e registre as decisões em `.memory/DECISIONS.md`.

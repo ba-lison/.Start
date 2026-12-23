@@ -13,19 +13,19 @@ Funciona em um repositório independente ou dentro de um espaço de trabalho. Re
 
 ---
 
-## Passo 0 — Diagnóstico Somente-Leitura (Obrigatório Antes de Tocar em Qualquer Arquivo)
+## Passo 0 — Diagnóstico somente leitura
 
 **REGRA ZERO:** Faça apenas leitura até o sim da conversa inicial (Passo 2), também em `CONTINUAR` quando o pedido for novo. Em `MIGRAR`, mostre também as diferenças e aguarde autorização para a migração.
 
-1. **Trava de Fronteira (Convivência com Segundo Cérebro / Workspace Mãe):**
+1. **Trava de fronteira (segundo cérebro ou workspace mãe):**
    - Se a pasta atual contiver `_contexto/` e `_raw/` na mesma raiz (ou um `AGENTS.md` de Segundo Cérebro em estado `NAO_INICIALIZADO`), **PARE**.
    - Avise em 2 linhas que esta é a raiz do workspace/empresa e pergunte em qual subpasta de projeto de código (ex: `projetos/<nome-do-app>/`) ou repositório externo o `start` deve rodar. Nunca crie `.memory/` de engenharia misturada na raiz de um Segundo Cérebro.
-2. **Inspeção Rápida do Repositório Atual (Somente Leitura):**
+2. **Inspeção do repositório (só leitura):**
    - **Memória existente:** verifique se existe `.memory/00_INDEX.md`, pasta legada `.start/` (v3) ou `docs/PROJECT_GUARDRAILS.md` (v2).
    - **Git:** verifique se existe `.git`, branch atual, `HEAD`, `git status --porcelain` e se há arquivos sensíveis rastreados (`git ls-files` procurando `.env*`, `*.pem`, `*.key`, `credentials*` — **nunca abra o conteúdo de arquivos de segredo**).
    - **Efeitos do envio:** com remoto, veja só lendo a visibilidade (`gh repo view --json visibility`) e as automações disparadas por push ou PR (`.github/workflows/`, configuração de deploy). Diga o que não deu para ver.
-   - **Código e Instruções:** identifique manifestos (`package.json`, `*.csproj`, `*.sln`, `pyproject.toml`, `Cargo.toml`, `go.mod`, etc.) e instruções prévias (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `GEMINI.md`).
-3. **Detecção Automática do Modo de Entrada:**
+   - **Código e Instruções:** identifique manifestos (`package.json`, `*.csproj`, `pyproject.toml` etc.) e instruções prévias (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `GEMINI.md`).
+3. **Modo de entrada:**
    - **Papel no PR**: pedido para revisar, testar ou corrigir um PR ou branch → vá direto ao papel em [`CONTINUAR`](references/modos-entrada.md), lendo a memória da própria branch.
    - **`CONTINUAR`**: `.memory/00_INDEX.md` em `5.1`, com regras aprovadas e parâmetros válidos → [retomar a unidade](references/modos-entrada.md). Em `5.0`, faça antes a [atualização curta](references/modos-entrada.md). Se a versão exigir recursos desconhecidos, pare sem rebaixá-la.
    - **`MIGRAR`**: v4, `.start/` (v3), `docs/PROJECT_GUARDRAILS.md` (v2) ou memória incompleta → [comparar antes de alterar](references/modos-entrada.md).
@@ -36,7 +36,7 @@ Funciona em um repositório independente ou dentro de um espaço de trabalho. Re
 
 ## Passo 1 — Escolha do Trilho (`LITE` vs. `FULL`)
 
-Em `NOVO` e `ADOTAR`, recomende o trilho mais simples que cubra o risco. Use **SDD** só para o documento de desenho técnico (*Software Design Document*). Escreva o método por extenso, **desenvolvimento guiado por especificação**.
+Em `NOVO` e `ADOTAR`, recomende o trilho mais simples que cubra o risco. Use **SDD** só para o desenho técnico (*Software Design Document*) e chame o método de **desenvolvimento guiado por especificação**.
 
 | Trilho | Quando Recomendar | O Que Entra em `.memory/` | Ritmo de Trabalho |
 | :--- | :--- | :--- | :--- |
@@ -80,7 +80,7 @@ Grave as respostas em `GP-02`, `GP-04` e `GP-12`. Sem preferência, proponha `na
 13. **`GF-13` Integração:** só faça o merge do que foi testado e aprovado, sobre a principal testada, com verificações aprovadas, volta viável e o sim da pessoa. [Confira antes e depois](references/revisao-e-integracao.md).
 14. **`GF-14` Quem executa não confere:** outro agente em sessão limpa, sem histórico de quem construiu, recebe só o PR, os critérios e as provas. Testa de verdade numa cópia descartável, sem mudar o código, e escreve o parecer. Prefira outro fabricante autorizado. Mesmo modelo exige declarar teste mais fraco. Não envie dados a um provedor sem permissão. Sem quem teste, pare. Testar o próprio trabalho não substitui esse teste.
 
-## Carregamento Modular Sob Demanda (Nunca Leia Tudo de Uma Vez)
+## Carregamento sob demanda
 
 Abra **somente** o arquivo necessário para o momento atual:
 

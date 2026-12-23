@@ -1,12 +1,8 @@
 # Modos de Entrada (`NOVO`, `ADOTAR`, `CONTINUAR`, `MIGRAR`)
 
-> Ler quando: após detectar o modo no Passo 0 do `SKILL.md`.
-
----
-
 ## 1. `MODO NOVO` — Projeto Começando do Zero
 
-### Fluxo no Trilho `LITE` (Rápido / Ponytail)
+### Trilho `LITE`
 1. **Conversa inicial (Passo 2 do `SKILL.md`).** Proponha o ambiente se necessário e combine critérios, provas e prioridades, se houver conflito.
 2. **Preparação após o sim:**
    - Se não houver Git: inicialize `git init` e crie a branch da entrega como no [ciclo](revisao-e-integracao.md). Criar repositório no GitHub só se a pessoa pedir.
@@ -34,7 +30,7 @@
 
 ## 2. `MODO ADOTAR` — Repositório de Código Já Existente (Sem `.memory/`)
 
-1. **Parte 0 — Diagnóstico 100% Somente-Leitura (Obrigatório Antes de Tocar em Nada):**
+1. **Diagnóstico somente leitura, antes de tocar em nada:**
    Inspecione com caminhos exatos:
    - Estrutura de pastas (1º e 2º nível) e manifestos de stack;
    - Scripts reais de setup, lint, typecheck, teste e build;
@@ -43,11 +39,11 @@
    - Documentação existente (`README.md`, `docs/`, ADRs) — **nunca mova nem copie docs existentes para `.memory/`**, apenas aponte o caminho;
    - Instruções de agentes e segredos rastreados, como no Passo 0 (**sem ler conteúdo**), e eventuais conflitos;
    - Decisões técnicas já visíveis no código (linguagem, framework, banco, arquitetura);
-   - **Sinergia opcional com outras skills:** se existir `graphify-out/GRAPH_REPORT.md` no projeto (ou se o repositório for médio/grande e a skill `graphify` estiver disponível), consulte o grafo arquitetural (`--no-viz`) para poupar leitura bruta; durante a implementação de código, se a skill `ponytail` estiver instalada, mantenha a disciplina de menor mudança completa ativa.
+   - **Skills opcionais:** com `graphify-out/GRAPH_REPORT.md` ou a skill `graphify` num repositório médio/grande, consulte o grafo (`--no-viz`) para poupar leitura. Com a skill `ponytail`, mantenha a menor mudança completa.
 2. **Conversa inicial:** use o bloco do Passo 2 do `SKILL.md`. Em ENCONTREI, traga stack, comandos, Git, documentos e alertas. Inclua só as dúvidas reais de escopo (D-12). **Aguarde o sim antes de criar `.memory/` ou tocar em `AGENTS.md`/`CLAUDE.md`.**
 3. **Preparação segura após o sim:** crie a branch da entrega (GP-07) e registre nela o bloco de parâmetros do trilho escolhido.
    - **Se houver arquivos sujos do usuário no Git:** nunca misture com o commit de adoção nem rode `git reset`. Pergunte na conversa inicial se o usuário prefere commitar antes ou se devemos commitar exclusivamente os arquivos novos de `.memory/` (`git add .memory ...`).
-   - **Se `AGENTS.md` ou `CLAUDE.md` já existirem:** mostre na conversa inicial exatamente o bloco `<!-- start:inicio -->` que será inserido no topo de `AGENTS.md` e garanta que nenhum conteúdo prévio seja perdido (se `CLAUDE.md` tiver regras próprias, proponha fundi-las no `AGENTS.md` deixando `CLAUDE.md` apenas com `@AGENTS.md`, salvando cópia original em `_backup_original/` se substituir).
+   - **Se `AGENTS.md` ou `CLAUDE.md` já existirem:** mostre na conversa inicial o bloco `<!-- start:inicio -->` que entra no topo de `AGENTS.md`, sem perder conteúdo prévio. Se `CLAUDE.md` tiver regras próprias, proponha fundi-las no `AGENTS.md` e deixar nele só `@AGENTS.md`, com cópia original em `_backup_original/`.
    - **Se houver segredo rastreado no Git:** ofereça `git rm --cached <arquivo>` + inclusão no `.gitignore` + recomendação de rotacionar chave (`DEC-xxx`).
    - Em `ADOTAR + LITE`, siga o fluxo LITE de NOVO com os comandos reais existentes.
    - Em `ADOTAR + FULL`, crie a memória do FULL, salve `.memory/DIAGNOSTICO.md` e registre as decisões confirmadas. Feche `ONBOARDING` com handoff e commit só do processo, avise e siga para `PRD-001`.
@@ -59,20 +55,21 @@
 1. **Leitura Enxuta na Ordem Exata:**
    - **Trilho `LITE`:** leia `.memory/00_INDEX.md`, `.memory/DECISIONS.md` (ativas) e `.memory/HANDOFF.md`.
    - **Trilho `FULL`:** leia `.memory/00_INDEX.md`, `.memory/PROJECT_GUARDRAILS.md`, `.memory/PROJECT_CONTEXT.md`, `.memory/DECISIONS.md` (`ACTIVE`), o último `HANDOFF` citado, o arquivo da próxima unidade (`PRD` / `SDD` / `Task` / `Sprint`) e a fase correspondente em `references/fases-full.md`.
-2. **Conferência da Realidade no Git (`GF-01` — Sem Alterar Nada):**
+2. **Conferência no Git (`GF-01`), sem alterar nada:**
    - Confira `git status --porcelain` e `git log -n 3 --oneline`.
-   - Há commits ou mudanças sem commit que o último handoff não registra? Commits do ciclo e construção parada anotados nele não contam: continue sem perguntar. Se houver, relate em 2 linhas e pergunte como tratar antes de editar.
+   - Há commits que o último handoff não registra? Relate em 2 linhas e pergunte como tratar antes de editar.
+   - Mudanças sem commit pedem sempre esta pergunta de proteção, mesmo anotadas no handoff: "Encontrei mudanças ainda não salvas em [arquivos], da tentativa anterior. Você mexeu em algum desses arquivos?". Se mexeu, separe o que é da pessoa antes de qualquer commit e não envie sem o sim dela. Se não, continue. Só o coordenador que abriu auxiliares na mesma conversa acompanha a pasta e dispensa a pergunta.
    - Recupere o passo e o saldo de rodadas. Em `BLOCKED`, resolva primeiro a causa com o usuário. Se houver entrega aberta, [retome por ela](revisao-e-integracao.md) antes de avançar.
 3. **Aviso ou conversa inicial:**
    - Unidade já combinada: avise em até 5 linhas (unidade, escopo, fora de escopo, verificação) e siga.
    - Pedido novo: faça a conversa inicial curta do Passo 2 (resultado, como vai testar, envio, rodadas e ajudantes gravados) e aguarde o sim. Se o pedido diferir da unidade prevista, pergunte na mesma mensagem se ele vira a unidade de agora ou entra como pendência.
-   - Pedido "revise/teste/corrija o PR N" ou "a branch X": faça esse papel pelo [ciclo](revisao-e-integracao.md), com a memória da branch. O sim da conversa inicial já cobre; não pergunte de novo.
+   - Pedido "revise/teste/corrija o PR N" ou "a branch X": faça esse papel pelo [ciclo](revisao-e-integracao.md), com a memória da branch. O sim da conversa inicial já cobre: não peça outra aprovação, só faça a pergunta de proteção do item 2.
 4. **Execução + Fechamento Limpo (`GF-11`):**
    - Execute o escopo combinado com prova proporcional (GF-04). No FULL, siga a [fase da unidade](fases-full.md). Entregue pelo [ciclo de entrega](revisao-e-integracao.md).
    - Atualize decisões, índice e handoff. No FULL atualize também o índice de tarefas e, para mudança visível, o histórico de alterações. Preserve os contadores e as pendências. Não apague rascunhos sem autorização.
    - Faça um único commit local por unidade conforme GF-11 e GP-05. Não repita o fechamento descrito no trilho.
    - No trilho `FULL`, avise e siga para a próxima unidade na mesma conversa. Ao pausar ou terminar, entregue resumo curto + hash do `HEAD` + bloco de continuidade.
-   - **Se o contexto compactar ou bater o limite `GP-10` no meio da tarefa:** avise o usuário, salve handoff com status `PAUSED` anotando o passo exato e as rodadas usadas, faça commit `wip(<escopo>): pausa segura [UNIDADE]` só com a prova passando (sem ela, anote no handoff os arquivos sem commit) e **PARE**.
+   - **Se o contexto compactar ou bater o limite `GP-10` no meio da tarefa:** avise o usuário, salve handoff com status `PAUSED` anotando o passo exato, as rodadas usadas e a prova. Com a prova passando, faça o commit `wip(<escopo>): pausa segura [UNIDADE]` conforme GP-05; sem ela, anote no handoff os arquivos sem commit. Então **PARE**.
 
 ---
 
@@ -84,8 +81,8 @@
    - Confira versão, regras aprovadas, bloco de `AGENTS.md`, memória, branch, autorizações e trabalho em andamento. Em v2/v3, identifique também `docs/` ou `.start/`.
    - **v4 → v5:** mostre lado a lado regras atuais e propostas. Inclua GF-04 (TDD por comportamento), GF-06 (autonomia técnica), GP-04 (inteiro a partir de 1), GF-13/14 (merge e teste independente no PR), GP-02/11/12 (ajudantes, PR ou local, perfil), GP-13 aposentado (o merge sempre pergunta) e mudanças em GP-03 (teto de 500), GP-06, GP-07 (branch por entrega), modelos e bloco de instruções. Aponte qualquer incompatibilidade local.
    - Liste arquivos e alterações exatas. Proponha manter o trilho. Peça aprovação explícita da migração e das diferenças. Sem o sim, não grave nada.
-2. **Execução Pós-"Aprovo" (`GF-02` — Zero Perda de Dados):**
+2. **Execução após o sim (`GF-02`):**
    - Após aprovação, preserve cópia íntegra antes de substituir conteúdo (GF-02). Em v4 ou memória incompleta, complete só o que falta e atualize parâmetros aprovados no índice LITE ou em `PROJECT_GUARDRAILS.md` no FULL. Preserve IDs, pastas, decisões, históricos, alterações locais, contadores e handoffs. Registre a migração em `DECISIONS.md`. Não herde autorização automática de merge nem zere tentativas esgotadas.
    - **v2 (`docs/`):** após aprovação específica, mova com `git mv` só os artefatos do processo para `.memory/`. Preserve documentação própria e cópia original. Atualize referências e converta decisões para blocos `DEC-xxx`.
-   - **Vindo da v3 (pasta `.start/` no projeto):** como o motor agora roda via Skill (`start`), proponha aposentar a cópia física `.start/` movendo-a intacta para `_backup_original/dot-start-v3/` (garantindo `_backup_original/` no `.gitignore` e removendo `.start/` do índice Git via `git rm --cached -r .start` somente após autorização explícita do usuário — zero arquivo apagado do disco!).
+   - **Vindo da v3 (pasta `.start/` no projeto):** como o motor agora roda via Skill (`start`), proponha mover `.start/` intacta para `_backup_original/dot-start-v3/`, com `_backup_original/` no `.gitignore`. Só com autorização explícita, tire `.start/` do índice com `git rm --cached -r .start`, sem apagar nada do disco.
    - Aplique o bloco aprovado `<!-- start:inicio v5.1.0 ... -->` preservando as instruções próprias. Valide `CLAUDE.md`, registre `versao_start: 5.1.0` em `.memory/00_INDEX.md` e confirme o estado aprovado das regras. Confira os caminhos, feche com um commit de migração na branch, entregue pelo [ciclo](revisao-e-integracao.md) e retome por `CONTINUAR`.

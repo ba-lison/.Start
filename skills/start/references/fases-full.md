@@ -1,6 +1,6 @@
 # FULL com especificação — fases 01 a 05
 
-> Ler quando: projeto operando no trilho **`FULL`** (`PRD`, `SDD`, `DELIVERY`, `Build`, `Sprints`, `Tasks` e `Release`). Não carregar no trilho `LITE`.
+> Ler quando: projeto no trilho **`FULL`**. Não carregar no `LITE`.
 
 Hierarquia obrigatória no `FULL`: **`Projeto → Build → Sprint → Task → Handoff`**.
 Fluxo de unidades, na mesma conversa enquanto couber (troca de chat só em `GP-10`):
@@ -76,7 +76,7 @@ Ao fechar cada unidade, avise e siga. Os pedidos de sim são os do [ciclo de ent
 ### B. Fechamento da Sprint (`BUILDxxx_Syy_CLOSE`)
 1. Rode build limpa e testes integrados. Confira os critérios e provas da Sprint. Consolide pendências sem duplicar IDs.
 2. Na branch da Sprint (com `Task`, na branch da última tarefa, ainda sem PR), marque a Sprint `DONE` no arquivo e no índice, registre o handoff e faça o commit de fechamento.
-3. Ordem única nessa branch: commit da última tarefa, fechamento da Sprint e, na última Sprint da Build, a Fase 05. Só então siga o [ciclo de entrega](revisao-e-integracao.md): PR, teste do conjunto, correções e merge. Com uma única tarefa, tudo isso vai num PR só. Nunca reabra uma branch já integrada. O merge confirmado no Git encerra a Sprint e libera a próxima.
+3. Ordem única nessa branch: commit da última tarefa, fechamento da Sprint e, na última Sprint da Build, a Fase 05. Só então abra o PR e siga o [ciclo de entrega](revisao-e-integracao.md): teste do conjunto, correções e merge. O envio da branch a cada commit continua valendo (regra 1 do ciclo). Com uma única tarefa, tudo isso vai num PR só. Nunca reabra uma branch já integrada. O merge confirmado no Git encerra a Sprint e libera a próxima.
 
 ---
 
