@@ -14,4 +14,4 @@
 
 ## Verificação Integrada no Fechamento
 - [comandos e provas da Sprint inteira]
-- [branch, parecer independente e integração confirmada antes de liberar a próxima Sprint]
+- [branch, PR, parecer APROVADO e merge confirmado antes da próxima Sprint]

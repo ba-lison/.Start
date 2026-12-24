@@ -13,7 +13,7 @@
 - **Fora de escopo (não tocar):**
   - [item explícito]
 
-## Objetivos verificáveis (limite por objetivo conforme GP-04, máximo 3 rodadas)
+## Objetivos verificáveis
 1. `[objetivo 1 — ex: testes unitários do módulo X passam]`
 2. `[objetivo 2 — ex: build/typecheck sem erros]`
 

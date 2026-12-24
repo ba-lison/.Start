@@ -1,161 +1,141 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
-  <img src="assets/readme/capa-claro.png" alt=".Start: framework para o seu time de agentes de IA. Desenho à mão de uma pessoa trabalhando na prancheta e outra, separada, conferindo uma tela." width="100%">
+  <img src="assets/readme/capa-claro.png" alt=".Start: framework para o seu time de agentes de IA. Desenho à mão de uma pessoa trabalhando na prancheta e outra, separada, conferindo uma tela." width="1280">
 </picture>
 
 <h1 align="center">.Start</h1>
 
-<p align="center">Uma skill que serve de framework para o seu time de agentes de IA. Com ela, você constrói software sem saber programar.</p>
+<p align="center">Você pede um programa à IA, ela diz que está pronto e o botão abre a página errada. Com o .Start, um agente constrói, outro testa de verdade e a mudança só entra na versão principal depois do seu sim. É uma skill: você instala, digita <code>/start</code> e descreve o que quer.</p>
 
 <p align="center">
-  <img alt="formato: skill" src="https://img.shields.io/badge/formato-skill-16295C?style=flat-square&amp;labelColor=131721">
-  <a href="https://github.com/ba-lison/.Start/blob/main/LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-16295C?style=flat-square&amp;labelColor=131721"></a>
+  <img src="https://img.shields.io/badge/Formato-skill-2347B0?style=flat-square" alt="Formato: skill">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-525A68?style=flat-square" alt="Licença MIT"></a>
 </p>
 
 <p align="center">
   <a href="#começar-a-usar">Começar a usar</a> &nbsp; / &nbsp;
-  <a href="#demonstração-e-recursos">Recursos</a> &nbsp; / &nbsp;
+  <a href="#demonstração-e-recursos">Ver recursos</a> &nbsp; / &nbsp;
   <a href="#documentação-e-ajuda">Documentação</a>
 </p>
 
 ---
 
-## Contexto
+## Sobre o projeto
 
-Na construção de software com um agente de IA, quem não programa pode se deparar com estas situações:
+Quem constrói software com IA sem saber programar conhece estas situações:
 
-- Uma conversa nova pode não ter acesso ao que foi combinado anteriormente.
-- Tentativas de correção podem se repetir sem um limite definido.
-- O agente que escreve o código pode ser o mesmo que avalia o resultado.
-- Conferir uma mudança pela leitura do código exige saber programar.
-- Uma mudança pode entrar na versão principal do programa sem ter sido revisada.
+- O agente diz que terminou, e o erro só aparece quando você usa.
+- Numa conversa nova, você precisa explicar o projeto inteiro outra vez.
+- A correção de um erro cria outro, e ninguém sabe a hora de parar.
+- Para conferir o trabalho, você teria que ler o código.
 
-## O que o .Start faz
+O **.Start** é um conjunto de instruções que o seu agente de IA passa a seguir. Você decide o que o produto faz e experimenta o resultado. As escolhas técnicas ficam com o agente.
 
-O .Start é uma skill (um conjunto de instruções que o agente segue) para pessoas sem experiência em programação que constroem software com agentes de IA.
+O que muda:
 
-A pessoa decide o que o produto faz. O agente cuida das escolhas técnicas e mostra como o resultado foi comprovado. Por padrão, não é preciso ler código nem usar o terminal no dia a dia. Ao voltar a um projeto, o agente retoma do que ficou registrado. Quando as tentativas se esgotam ou há um bloqueio, as instruções mandam o agente parar e pedir uma decisão.
-
-## Como funciona
-
-O combinado fica na pasta <code>.memory/</code> do projeto. Antes de continuar, o agente lê essa memória e confere o estado dos arquivos. Trabalho pequeno e de baixo risco segue o trilho <code>LITE</code>. Produto com várias partes ou de risco maior segue o trilho <code>FULL</code>, dividido em etapas.
-
-Na revisão e na entrega da mudança:
-
-- O agente que executou não revisa. Outro agente, em uma conversa nova e sem o histórico da execução, recebe a mudança, os critérios e as provas. Se os dois usam o mesmo modelo de IA, o resumo registra que a revisão é mais fraca. Sem revisor independente, a entrega para.
-- Por padrão, o agente informa o que fez, como conferiu, o que o revisor apontou e o que fazer em caso de problema, e pede aprovação para juntar. No trabalho pequeno salvo direto na versão principal, o resumo é entregue depois.
-- A opção de juntar sem novo pedido (<code>GP-13</code>) vem desligada. Quando a pessoa a autoriza, indicando para quais entregas vale, o agente aceita o pedido para juntar a mudança (PR) e envia o resumo em seguida.
-
-Cada objetivo tem no máximo três tentativas com verificação. Se o mesmo erro volta sem uma hipótese nova, o agente para antes. Em cálculo, regra de negócio ou erro que dá para reproduzir, quando o teste roda de forma confiável, ele é escrito antes da solução e precisa falhar primeiro. O nome disso é TDD.
-
-No <code>FULL</code> com GitHub, o agente recomenda um PR por Sprint (um bloco curto de trabalho). A entrega também pode ser por tarefa, conforme o combinado. No <code>LITE</code>, a mudança revisada vai direto para a versão principal quando o projeto permite.
-
-No perfil padrão, a pessoa decide pelo resultado. No perfil de desenvolvedor, o agente entrega também a diferença de código e os testes. A revisão independente vale nos dois perfis.
-
-## Começar a usar
-
-1. **Instalar a skill.** Requer Node.js com npm/npx disponível ([página oficial de download](https://nodejs.org/)). No terminal:
-
-       npx skills add ba-lison/.Start
-
-2. **Abrir a pasta do projeto no agente** e digitar <code>/start</code> (no Codex, <code>$start</code>). A pasta pode estar vazia.
-3. **Descrever o que se quer com um exemplo do resultado.** Por exemplo:
-
-   > Quero um programa que some as medidas que eu digitar. Com 1.200 mm e 800 mm, tem que mostrar 2,00 m.
-
-Antes de criar ou alterar arquivos, o agente lê o que existe, recomenda um trilho e aguarda confirmação.
-
-### Outras formas de instalar
-
-Também é possível copiar a pasta <code>skills/start</code> para o diretório de skills do agente. O [guia de uso](https://github.com/ba-lison/.Start/blob/main/docs/COMO-USAR.md) mostra os caminhos para Claude Code, Codex, Cursor, Antigravity/Gemini e OpenCode, incluindo o compartilhamento por <code>.agents/skills</code>.
-
-### Projetos que já existem
-
-Sem digitar o comando, também é possível pedir ao agente para iniciar ou continuar um projeto com a skill. Ao adotar um código existente, o agente inspeciona o código, as instruções e o estado do Git. Ao continuar, confere o repositório e o último registro de passagem. Vindo da v4, mostra lado a lado as regras que mudam e só migra com aprovação.
-
-O .Start orienta o agente. Ele não isola arquivos nem cria uma barreira técnica contra alterações: permissões e proteções continuam dependendo do ambiente usado.
+- **Quem constrói não aprova.** Outro agente, que não viu a construção, usa o resultado e escreve um parecer.
+- **O projeto lembra do combinado.** Decisões, pendências e o ponto em que o trabalho parou ficam na pasta `.memory/`. A próxima conversa começa dali.
+- **As tentativas têm limite.** Você escolhe quantas rodadas cabem, e a sugestão é 3. Se acabarem, o agente para, conta o que falhou e mostra as opções.
 
 ## Demonstração e recursos
 
-### Dois trilhos
+### Dois caminhos: LITE e FULL
 
-| Trilho | Indicado para | Memória do projeto |
+O agente olha o projeto e recomenda o caminho mais simples que dá conta do risco. Você confirma antes de começar.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 799px) and (prefers-color-scheme: dark)" srcset="assets/readme/caminhos-celular-escuro.png">
+    <source media="(max-width: 799px)" srcset="assets/readme/caminhos-celular-claro.png">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/caminhos-escuro.png">
+    <img src="assets/readme/caminhos-claro.png" alt="Diagrama. No LITE, a conversa inicial pede o seu sim, a mudança passa por um ciclo completo, pede outro sim e fica pronta. No FULL, depois da conversa e do seu sim vêm os requisitos e o plano, e cada Sprint passa pelo ciclo completo e pede o seu sim até o produto ficar pronto." width="900">
+  </picture>
+</p>
+
+| | LITE | FULL |
 | --- | --- | --- |
-| **LITE** | Trabalho pequeno e de baixo risco: texto, script curto, protótipo. | Três arquivos: <code>00_INDEX.md</code>, <code>DECISIONS.md</code> e <code>HANDOFF.md</code>. |
-| **FULL** | Produtos com vários módulos, entregas que dependem umas das outras ou operação de maior risco. | Requisitos (PRD), desenho técnico (SDD), plano, tarefas e provas, criados conforme a necessidade. |
+| **Serve para** | Texto, script curto, protótipo | Produto com vários módulos ou risco maior |
+| **Antes de construir** | Uma conversa | Uma conversa, os requisitos, o desenho técnico e o plano |
+| **Entrega** | Uma mudança por vez | Por padrão, uma Sprint por vez: etapa curta que já dá para ver funcionando |
+| **Memória do projeto** | Três arquivos | Também guarda requisitos, plano, tarefas e histórico |
 
-### Como uma entrega termina
+### O ciclo de cada entrega
 
-1. **O resultado é combinado**, por exemplo: “ao somar 1.200 mm e 800 mm, mostrar 2,00 m”.
-2. **O agente constrói e comprova.** A prova muda com o tipo de mudança:
+Os dois caminhos usam o mesmo ciclo.
 
-   | Tipo de mudança | Como é comprovada |
-   | --- | --- |
-   | Regra de negócio, cálculo, API ou erro que dá para reproduzir | Quando há execução confiável do teste, ele é escrito antes do código (TDD): primeiro falha, depois passa. |
-   | Texto, documentação ou aparência | Conferência contra o combinado, exemplos executados ou a tela. |
-   | Integração com programa de CAD | Aplicativo, versão, desenho de referência, ação e resultado observado. |
+<p align="center">
+  <picture>
+    <source media="(max-width: 799px) and (prefers-color-scheme: dark)" srcset="assets/readme/ciclo-celular-escuro.png">
+    <source media="(max-width: 799px)" srcset="assets/readme/ciclo-celular-claro.png">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/ciclo-escuro.png">
+    <img src="assets/readme/ciclo-claro.png" alt="Diagrama. Um agente constrói fora da versão principal e testa o que fez. Outro agente, que não viu a construção, testa. Se reprovar, um agente novo corrige e outro testa de novo. Se aprovar, o agente pergunta se pode fazer o merge e, com o seu sim, a mudança entra na versão principal. A sugestão é de 3 rodadas." width="900">
+  </picture>
+</p>
 
-3. **Outro agente revisa** e classifica cada achado conforme o quanto a pessoa percebe:
+O trabalho acontece numa *branch*, uma linha separada da versão principal. Com GitHub, a mudança ganha uma página própria, o *PR*, onde fica o parecer do teste. O *merge* junta a mudança à versão principal.
 
-   | Gravidade | Quando aparece | O que acontece |
-   | --- | --- | --- |
-   | **Grave** | Em um segundo de uso. | Bloqueia a entrega. |
-   | **Médio** | Prestando atenção. | Fica anotado para depois. |
-   | **Menor** | Só comparando lado a lado. | Fica anotado para depois. |
+Um parecer reprovado é assim (exemplo ilustrativo):
 
-   Um achado médio ou menor também bloqueia quando descumpre o que foi combinado ou cria risco.
+> **Passos:** abrir a lista e clicar em Detalhes no item 12.<br>
+> **Esperado:** a página do item 12.<br>
+> **Observado:** a página do item 1.<br>
+> **Resultado:** REPROVADO
 
-4. **A pessoa recebe a explicação.** Exemplo ilustrativo, tirado da [simulação em papel](https://github.com/ba-lison/.Start/blob/main/docs/pesquisas/05-revisao-v5/SIMULACAO-START-V5.md):
+Depois da correção e do novo teste, você recebe:
 
-   > **O que foi feito:** a soma agora aparece em metros.<br>
-   > **Como conferi:** somei 1.200 mm e 800 mm e a tela mostrou 2,00 m.<br>
-   > **O revisor achou:** um detalhe menor de espaçamento, guardado para depois.<br>
-   > **Se der problema:** podemos voltar à versão anterior sem alterar os desenhos.<br>
-   > **Posso juntar?**
+> **O que foi feito:** o botão Detalhes agora abre a página do item.<br>
+> **Como foi testado:** outro agente clicou em Detalhes no item 12, e a página do item 12 abriu.<br>
+> **Se der problema:** dá para desfazer e voltar à versão anterior.<br>
+> **Posso fazer o merge?**
 
-### Fluxo de entrada
+### Quando o agente para e te chama
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/fluxo-escuro.png">
-  <img alt="Diagrama de cinco passos em sequência: diagnóstico só de leitura, escolha do trilho LITE ou FULL, prova, revisão por outro agente e explicação em linguagem comum. As condições de LITE, FULL e rodadas estão na lista abaixo." src="assets/readme/fluxo-claro.png" width="100%">
-</picture>
+Além do sim do começo e do merge, ele pergunta antes de gastar dinheiro, mexer com senha ou segurança, apagar, mover ou substituir algo seu, publicar para clientes, instalar algo que não foi combinado ou mudar o que você pediu.
 
-1. **Diagnóstico:** só leitura, antes de mudar algo.
-2. **Trilho:** LITE ou FULL, conforme o risco.
-3. **Prova:** teste, conferência ou tela.
-4. **Revisão:** outro agente, em sessão limpa.
-5. **Explicação:** em linguagem comum.
+### O que já foi testado
 
-- **LITE:** salvar a mudança na versão principal, quando permitido.
-- **FULL:** com GitHub, o agente recomenda um PR por Sprint curta, mas a entrega também pode ser por tarefa, conforme o combinado; sem GitHub, o padrão é uma branch separada e juntar a mudança no computador após aprovação; na entrega por tarefa direto na versão principal, cada tarefa é revisada antes de ser salva.
-- **Rodadas:** no máximo três por objetivo; depois o agente para e pergunta.
+A versão 5.1 passou por esse mesmo tipo de ciclo: um agente fez, outro testou, e cada reprovação virou correção. Os pareceres estão no [PR 2](https://github.com/ba-lison/.Start/pull/2).
 
-Os modos de entrada cobrem projeto novo (<code>NOVO</code>), código existente sem memória (<code>ADOTAR</code>), projeto com <code>.memory/</code> ativa (<code>CONTINUAR</code>) e estruturas anteriores (<code>MIGRAR</code>, incluindo a v4). Em cada caso, o agente lê só os arquivos de apoio daquele momento.
+Em projetos de teste no Windows, o ciclo foi do pedido ao merge com uma reprovação no meio. As respostas da pessoa e a abertura dos PRs foram simuladas.
+
+Ainda faltam um projeto real, um repositório privado no GitHub e o uso por alguém que não conheça a skill.
+
+## Começar a usar
+
+1. Instale a skill. O comando precisa do [Node.js](https://nodejs.org/):
+
+```bash
+npx skills add ba-lison/.Start
+```
+
+2. Abra a pasta do projeto no seu agente e digite `/start` (no Codex, `$start`). A pasta pode estar vazia.
+3. Descreva o que você quer, com um exemplo do resultado:
+
+> Quero um programa que some as medidas que eu digitar. Com 1.200 mm e 800 mm, tem que mostrar 2,00 m.
+
+O agente lê o que existe, diz o que vai entregar e como vai testar, e só começa depois do seu sim.
+
+**Já tem um projeto?** Use o mesmo comando. O agente confere o código e o ponto em que o trabalho parou. Se o projeto usa uma versão antiga do .Start, ele mostra o que muda e pede o seu sim antes de atualizar.
+
+Para instalar sem o comando, copie a pasta `skills/start`. O [guia de uso](docs/COMO-USAR.md#1-instalar-a-skill) mostra onde colocar.
 
 ## Documentação e ajuda
 
-### Guias e referências
+[Guia de uso](docs/COMO-USAR.md) · [Instruções da skill](skills/start/SKILL.md) · [Ciclo de entrega](skills/start/references/revisao-e-integracao.md) · [Etapas do FULL](skills/start/references/fases-full.md) · [Pesquisas](docs/pesquisas/README.md)
 
-- [Instalação, uso e convivência com workspaces](https://github.com/ba-lison/.Start/blob/main/docs/COMO-USAR.md)
-- [Instruções principais da skill](https://github.com/ba-lison/.Start/blob/main/skills/start/SKILL.md)
-- [Modos de entrada](https://github.com/ba-lison/.Start/blob/main/skills/start/references/modos-entrada.md)
-- [Guardrails e decisões](https://github.com/ba-lison/.Start/blob/main/skills/start/references/guardrails-e-decisoes.md)
-- [Etapas do trilho FULL](https://github.com/ba-lison/.Start/blob/main/skills/start/references/fases-full.md)
-- [Revisão e integração](https://github.com/ba-lison/.Start/blob/main/skills/start/references/revisao-e-integracao.md)
-- [Exemplo de memória FULL preenchida](https://github.com/ba-lison/.Start/blob/main/docs/exemplos/full-sdd/README.md)
-- [Biblioteca de pesquisas](https://github.com/ba-lison/.Start/blob/main/docs/pesquisas/README.md)
-
-Os materiais de pesquisa mantêm as fontes consultadas para fundamentar as regras. Problemas e sugestões são registrados nas issues do repositório: https://github.com/ba-lison/.Start/issues.
+Encontrou um problema? Abra uma [issue](https://github.com/ba-lison/.Start/issues).
 
 ### Dúvidas
 
-**É preciso saber programar?** Não. A pessoa descreve o que espera ver e experimenta o resultado.
+**É preciso saber programar?** Não. Você descreve o que espera ver e experimenta o resultado. Se quiser ver o código, peça na conversa inicial.
 
-**É preciso ter GitHub?** Não. Sem ele, o trabalho fica no próprio computador, em commits (pontos salvos no histórico) e branches (linhas separadas de trabalho). Envio, PR, publicação e instalação de dependências dependem de autorização.
+**É preciso ter GitHub?** Não. Sem ele, a branch, o parecer e o merge ficam no seu computador.
 
-**E se a ferramenta não abrir um segundo agente?** O agente entrega um texto para colar em uma conversa nova, e a resposta é trazida de volta. Sem revisão independente, a entrega não entra.
+**E se eu não quiser que o agente abra outros agentes?** Ele te passa uma frase curta, como “/start revise o PR 12”, para colar numa conversa nova. Sem o teste de outro agente, a mudança não entra.
 
-**A v5 foi usada em um projeto real?** Não há uso registrado. Antes da publicação, ela passou por [revisão por leitura e simulação em papel](https://github.com/ba-lison/.Start/tree/main/docs/pesquisas/05-revisao-v5). A revisão por agente tem limites, e o resultado ainda precisa ser experimentado.
+**Quanto custa?** A skill é gratuita. O agente de IA pode ter custo, conforme o programa e o plano que você escolher. Mais rodadas significam mais uso.
+
+**O .Start bloqueia o que o agente pode fazer?** Ele orienta o agente. Quem bloqueia são as permissões do programa que você usa.
 
 ## Autoria e licença
 
