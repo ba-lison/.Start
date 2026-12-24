@@ -37,10 +37,27 @@ Formato no [contrato de teste](contrato-subagente.md). Com uma conta só, o GitH
 
 Cada parecer tem um só publicador (regra 3). Com auxiliares, o coordenador publica no PR o texto sem mudança. Sem auxiliares, publica a própria conversa de teste. Sem GitHub, ou se não der para comentar, quem testa grava o parecer completo, sem commit e sem sobrescrever, no arquivo `.memory/_rascunho/PARECER_...` do [contrato de teste](contrato-subagente.md). O coordenador o registra sem mudança no handoff da branch, num commit só com o parecer e o estado.
 
-Gravidade pela percepção da pessoa:
-- **Grave:** percebe em um segundo de uso. Reprova.
-- **Médio** (aparece prestando atenção) e **menor** (só comparando lado a lado): viram pendência, a não ser que violem um critério combinado ou causem regressão, risco concreto, mudança fora do escopo ou falta de prova obrigatória. Nesses casos, reprovam. Exemplo: um arredondamento discreto que muda o total contratado reprova; espaçamento sem efeito no combinado não reprova.
+Todo achado diz se acontece no uso normal, qual é a gravidade e se reprova.
+
+**Uso normal ou raro.** Uso normal é o caminho até o resultado combinado, com os deslizes de qualquer pessoa: clicar duas vezes, deixar um campo vazio, fechar no meio, ficar sem internet. Caso escrito nos critérios combinados também conta como uso normal. Quem testa escreve no achado os passos de uma pessoa comum até o problema. Se não conseguir, o caso é raro.
+
+**Gravidade pela percepção da pessoa:**
+- **Grave:** percebe em um segundo de uso.
+- **Médio:** aparece prestando atenção.
+- **Menor:** só comparando lado a lado.
 - Falha sem sinal visual, como exposição de dados, pode ser grave pelo efeito. Indique o cenário e a prova técnica.
+
+**O que reprova:**
+
+| Achado | Resultado |
+| --- | --- |
+| Mudança fora do escopo ou falta de prova obrigatória | Reprova |
+| Uso normal, grave | Reprova |
+| Uso normal, médio ou menor | Reprova se violar um critério combinado ou causar regressão ou risco concreto. Se não, vira pendência |
+| Raro, mas o teste provou um estrago sem volta, como apagar arquivo da pessoa ou vazar senha | Reprova |
+| Qualquer outro caso raro, mesmo grave ou com regressão | Vira pendência e não segura o merge |
+
+Exemplos: um arredondamento discreto que muda o total contratado reprova; espaçamento sem efeito no combinado não reprova. Travar ao clicar duas vezes em Salvar reprova; travar só com um nome de 300 letras vira pendência.
 
 Pendência anota-se uma vez em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou em `.memory/00_INDEX.md` (LITE). Achado refutado ou duplicado leva motivo curto e sai. Zero bloqueios aprova; não peça outra passada só por sugestões. Issue só para bug ou tarefa fora do escopo do PR (GF-08). Problema do PR fica no PR.
 
