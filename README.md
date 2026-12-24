@@ -56,7 +56,7 @@ O agente olha o projeto e recomenda o caminho mais simples que dá conta do risc
 | --- | --- | --- |
 | **Serve para** | Texto, script curto, protótipo | Produto com vários módulos ou risco maior |
 | **Antes de construir** | Uma conversa | Uma conversa, os requisitos, o desenho técnico e o plano |
-| **Entrega** | Uma mudança por vez | Uma Sprint por vez, etapa curta que já dá para ver funcionando |
+| **Entrega** | Uma mudança por vez | Por padrão, uma Sprint por vez: etapa curta que já dá para ver funcionando |
 | **Memória do projeto** | Três arquivos | Também guarda requisitos, plano, tarefas e histórico |
 
 ### O ciclo de cada entrega
@@ -68,11 +68,11 @@ Os dois caminhos usam o mesmo ciclo.
     <source media="(max-width: 799px) and (prefers-color-scheme: dark)" srcset="assets/readme/ciclo-celular-escuro.png">
     <source media="(max-width: 799px)" srcset="assets/readme/ciclo-celular-claro.png">
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/ciclo-escuro.png">
-    <img src="assets/readme/ciclo-claro.png" alt="Diagrama. Um agente constrói numa cópia separada e testa o que fez. Outro agente, que não viu a construção, testa. Se reprovar, um agente novo corrige e outro testa de novo. Se aprovar, o agente pergunta se pode fazer o merge e, com o seu sim, a mudança entra na versão principal. A sugestão é de 3 rodadas." width="900">
+    <img src="assets/readme/ciclo-claro.png" alt="Diagrama. Um agente constrói fora da versão principal e testa o que fez. Outro agente, que não viu a construção, testa. Se reprovar, um agente novo corrige e outro testa de novo. Se aprovar, o agente pergunta se pode fazer o merge e, com o seu sim, a mudança entra na versão principal. A sugestão é de 3 rodadas." width="900">
   </picture>
 </p>
 
-A cópia separada se chama *branch*. Com GitHub, a mudança ganha uma página própria, o *PR*, onde fica o parecer do teste. O *merge* junta a mudança à versão principal.
+O trabalho acontece numa *branch*, uma linha separada da versão principal. Com GitHub, a mudança ganha uma página própria, o *PR*, onde fica o parecer do teste. O *merge* junta a mudança à versão principal.
 
 Um parecer reprovado é assim (exemplo ilustrativo):
 
@@ -94,7 +94,7 @@ Além do sim do começo e do merge, ele pergunta antes de gastar dinheiro, mexer
 
 ### O que já foi testado
 
-A versão 5.1 passou por esse mesmo tipo de ciclo: um agente fez, outro testou. Dez versões foram reprovadas e corrigidas, e a décima primeira foi aprovada. Os pareceres estão no [PR 2](https://github.com/ba-lison/.Start/pull/2).
+A versão 5.1 passou por esse mesmo tipo de ciclo: um agente fez, outro testou, e cada reprovação virou correção. Os pareceres estão no [PR 2](https://github.com/ba-lison/.Start/pull/2).
 
 Em projetos de teste no Windows, o ciclo foi do pedido ao merge com uma reprovação no meio. As respostas da pessoa e a abertura dos PRs foram simuladas.
 
@@ -133,7 +133,7 @@ Encontrou um problema? Abra uma [issue](https://github.com/ba-lison/.Start/issue
 
 **E se eu não quiser que o agente abra outros agentes?** Ele te passa uma frase curta, como “/start revise o PR 12”, para colar numa conversa nova. Sem o teste de outro agente, a mudança não entra.
 
-**Quanto custa?** A skill é gratuita. O agente de IA é contratado à parte, e cada rodada de teste consome o seu plano.
+**Quanto custa?** A skill é gratuita. O agente de IA pode ter custo, conforme o programa e o plano que você escolher. Mais rodadas significam mais uso.
 
 **O .Start bloqueia o que o agente pode fazer?** Ele orienta o agente. Quem bloqueia são as permissões do programa que você usa.
 
