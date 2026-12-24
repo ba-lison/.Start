@@ -133,8 +133,6 @@ Encontrou um problema? Abra uma [issue](https://github.com/ba-lison/.Start/issue
 
 **E se eu não quiser que o agente abra outros agentes?** Ele te passa uma frase curta, como “/start revise o PR 12”, para colar numa conversa nova. Sem o teste de outro agente, a mudança não entra.
 
-**Quanto custa?** A skill é gratuita. O agente de IA pode ter custo, conforme o programa e o plano que você escolher. Mais rodadas significam mais uso.
-
 **O .Start bloqueia o que o agente pode fazer?** Ele orienta o agente. Quem bloqueia são as permissões do programa que você usa.
 
 ## Autoria e licença
